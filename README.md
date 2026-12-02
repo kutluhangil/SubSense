@@ -133,6 +133,8 @@ docs/                plan, image prompts, marketing notes
 
 Pushing to `main` deploys `apps/web` on Vercel. A security review workflow runs on pull requests.
 
+The same build also runs on the home server behind a Cloudflare Tunnel at [aboneyim.kutluhangil.dev](https://aboneyim.kutluhangil.dev): `apps/web/scripts/deploy.sh` tests, builds and ships it (`apps/web/deploy/`; the tunnel token stays in the git-ignored `deploy/tunnel.env`).
+
 <div align="center">
 <br>
 <a href="https://github.com/kutluhangil"><img src="docs/media/signature.svg" width="100%" alt="Built by kutluhangil"></a>

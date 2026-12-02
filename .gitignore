@@ -7,6 +7,7 @@ target
 # Secrets: never commit
 .env*
 *.jks
+tunnel.env
 *.keystore
 apps/android/keystore.properties
 apps/android/app/google-services.json
