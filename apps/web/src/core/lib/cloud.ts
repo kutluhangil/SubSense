@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import {
   GoogleAuthProvider,
@@ -29,7 +30,7 @@ import {
   setDoc,
   writeBatch,
 } from 'firebase/firestore';
-import { auth, db } from './firebase';
+import { auth, db, firebaseConfig } from './firebase';
 import { diffFields, fromDoc, strip, type Row } from './syncFields';
 import { desktopGoogleIdToken, isDesktop, isNative, nativeGoogleIdToken, nativeSignOut } from './native';
 import { useApp } from '../store/app';
@@ -93,8 +94,38 @@ export const signInWithGoogle = () =>
 /** The Mac App Store build ships without Google sign-in: rule 4.8 would otherwise require Sign in with Apple too. */
 export const googleSignInEnabled = !(isDesktop && import.meta.env.VITE_MAS === '1');
 
-/** Sign in with Apple is web-only for now and off until the provider is enabled in Firebase (VITE_APPLE_SIGN_IN=1). */
-export const appleSignInEnabled = import.meta.env.VITE_APPLE_SIGN_IN === '1' && !isNative && !isDesktop;
+/**
+ * Sign in with Apple is web-only for now. Instead of a build flag, ask Firebase once per session whether the
+ * provider is configured, so the button appears as soon as it is enabled in the console, with no rebuild.
+ */
+let appleProbe: Promise<boolean> | null = null;
+const APPLE_KEY = 'subsense.apple';
+function probeApple(): Promise<boolean> {
+  if (isNative || isDesktop) return Promise.resolve(false);
+  const cached = sessionStorage.getItem(APPLE_KEY);
+  if (cached) return Promise.resolve(cached === '1');
+  appleProbe ??= fetch(`https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${firebaseConfig.apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ providerId: 'apple.com', continueUri: `https://${firebaseConfig.authDomain}/__/auth/handler` }),
+  })
+    .then((r) => r.ok)
+    .catch(() => false)
+    .then((ok) => (sessionStorage.setItem(APPLE_KEY, ok ? '1' : '0'), ok));
+  return appleProbe;
+}
+
+export function useAppleSignIn(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void probeApple().then((ok) => live && setOn(ok));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return on;
+}
 const appleProvider = () => {
   const p = new OAuthProvider('apple.com');
   p.addScope('email');

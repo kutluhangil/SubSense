@@ -1,6 +1,6 @@
 # SubSense — 12-Month Marketing Plan (AARRR)
 
-> fCMO-style growth plan. Stage: **pre-revenue beta, bootstrapped, solo founder**. Category: **B2C consumer subscription tracker, TR-first** (EN/TR). Stack: React/Vite + Firebase + Vercel + Stripe + Gemini AI. Generated 2026-06 — revise as context changes.
+> fCMO-style growth plan. Stage: **pre-revenue beta, bootstrapped, solo founder**. Category: **B2C consumer subscription tracker, TR-first** (EN/TR). Stack: React/Vite + Firebase + home server (Cloudflare Tunnel) + Stripe + Gemini AI. Generated 2026-06 — revise as context changes.
 
 ## 1. Executive summary
 
@@ -89,7 +89,7 @@ SubSense is a free, privacy-friendly subscription tracker with three assets most
 
 | Stage | Skills | Tooling/MCP |
 |---|---|---|
-| Acquisition | `programmatic-seo`, `ai-seo`, `schema`, `launch`, `free-tools`, `directory-submissions` | Vercel (host pages), Search Console, the agent (builds pages) |
+| Acquisition | `programmatic-seo`, `ai-seo`, `schema`, `launch`, `free-tools`, `directory-submissions` | home server (host pages), Search Console, the agent (builds pages) |
 | Activation | `onboarding`, `signup` | GA4/Plausible, Firebase |
 | Retention | `emails`, `churn-prevention` | Resend (live), Firebase scheduled fns (live) |
 | Referral | `referrals`, `image`, `social` | Friends CFs (live), Stripe (Pro reward) |

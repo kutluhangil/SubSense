@@ -156,6 +156,11 @@ export const useApp = create<AppState>()(
       name: 'subsense.web.v1',
       version: 1,
       storage: createJSONStorage(() => appStorage),
+      // Stored settings from an older build may lack newer keys; keep the defaults for those.
+      merge: (stored, current) => {
+        const s = (stored ?? {}) as Partial<AppState>;
+        return { ...current, ...s, settings: { ...current.settings, ...s.settings } };
+      },
     },
   ),
 );

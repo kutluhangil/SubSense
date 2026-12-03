@@ -87,5 +87,22 @@
 - [x] Fiyat derlemesi: Spotify, Apple Music, Amazon Prime, Netflix güncellendi; kalanlar `YAPILACAKLAR.md` §5'te.
 - [ ] Kutluhan'da: Apple Developer adımları, Mac App Store sertifikaları, Android anahtarları, eski Firebase projesinin silinmesi (`YAPILACAKLAR.md`).
 
+### 2026-12-02 · Oturum 8 (herkese açık yüz, Perde dili, Vercel'den sunucuya)
+- [x] Ana sayfa, giriş, gizlilik/silme ve `/fiyatlar` perde-website-design diliyle yeniden yazıldı; ayrıntı ve fazlar: [WEB-YENIDEN-TASARIM.md](WEB-YENIDEN-TASARIM.md). Uygulama ekranları ve Android/Mac kabukları değişmedi.
+- [x] Yayın ev sunucusuna taşındı: https://subsense.kutluhangil.dev (`apps/web/scripts/deploy.sh`, tünel `subsense`). `vercel.json` ve `.vercelignore` kaldırıldı.
+
+### 2026-12-03 · Oturum 10 (giriş, ortak arka uç, canlı fiyat)
+- [x] ⌘K paleti buzlu cam; Apple düğmesi Firebase'e sorarak kendiliğinden açılıyor.
+- [x] `SubSense-AndroidApp` aynı Firebase projesine ve web'in eşitleme kurallarına geçti, Apple girişi eklendi.
+- [x] TR fiyatları yenilendi; `price-catalog.json` canlı, iki uygulama okuyor. Ayrıntı: [GIRIS-SENKRON-FIYAT.md](GIRIS-SENKRON-FIYAT.md).
+
+### 2026-12-03 · Oturum 9 (uygulama paneli, Perde dili)
+- [x] Giriş sonrası tüm ekranlar (Genel bakış, Abonelikler, Takvim, İçgörüler, Keşfet, Yıllık özet, Ayarlar) ayrı bir uygulama paneli olarak yeniden yazıldı: kenar çubuğu + yaylı mürekkep hap, yapışkan üst şerit, telefonda Waterline alt menü, oturumda bir kez perde açılışı, sayaçlar, dalga sahnesi. Ayrıntı: [PANEL-YENIDEN-TASARIM.md](PANEL-YENIDEN-TASARIM.md). Aynı arayüz Android ve Mac kabuklarında da geçerli.
+- [x] Eski `TopBar`, `MobileNav`, uygulama footer'ı, `PageHead`/`Section`/`Ornament`/`Art` ve kullanılmayan 8 Gemini çizimi kaldırıldı. Kayıtlı ayarlar artık varsayılanlarla birleşiyor (eski kayıtta eksik anahtar çökertmez).
+
+### 2026-12-03 · Oturum 11 (bento genel bakış)
+- [x] Panelin Genel bakış ekranı bento panosuna dönüştü (`src/ui/panel/bento.tsx`, `panel.css` `.bn` bloğu): 12 aylık kategori akışı + nokta matris aylık tutar (6A/1Y/2Y), kategori tik göstergesi, amber yıllık toplam, bu ay kalan (ödeme günleri tikli), yaklaşanlar, bütçe/en büyük pay, 6 aylık aylık-yıllık ayna çizgi, en pahalı 3 abonelik (fiyat geçmişi çizgisi), önümüzdeki 7 gün kapsülleri; ortak ipucu, kart içi kapsayıcı kırılımları, `prefers-reduced-motion`.
+- [x] Kullanılmayan `Orbit.tsx`, `.orbit` CSS'i ve eski genel bakış metin anahtarları kaldırıldı. tsc + 78/78 test + build + Playwright (masaüstü/tablet/telefon, açık/koyu, TR/EN); yayınlandı.
+
 ### Sıradaki
 Açık işlerin güncel listesi: [YAPILACAKLAR.md](../YAPILACAKLAR.md).

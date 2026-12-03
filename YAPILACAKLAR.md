@@ -1,12 +1,12 @@
 # SubSense: yapılacaklar
 
-> Son güncelleme: 12 Kasım 2026 · Canlı: https://sub-sense-ashy.vercel.app
+> Son güncelleme: 2 Aralık 2026 · Canlı: https://subsense.kutluhangil.dev (ev sunucusu, Cloudflare Tunnel)
 >
 > Kodla yapılabilen her şey bitti. Bu dosyadaki adımlar senin hesaplarınla (GitHub, Apple, Firebase, Google Play) yapılması gerekenler. Sırayla git; her adımın sonunda ne görmen gerektiği yazıyor.
 
 | # | İş | Süre | Ne gerekiyor |
 |---|---|---|---|
-| 1 | Yeni tasarımı canlıya çıkar | 1 dk | Claude Code'a tek cümle |
+| 1 | Yeni tasarımı commit'le | 1 dk | Claude Code'a tek cümle |
 | 2 | Fiyatlara göz at | 5 dk | Tarayıcı |
 | 3 | Android imzalı sürüm | 15 dk | Firebase konsolu, anahtar dosyan |
 | 4 | Apple ile giriş (web) | 20 dk | Apple Developer hesabı |
@@ -15,19 +15,20 @@
 
 ---
 
-## 1. Yeni tasarımı canlıya çıkar
+## 1. Yeni tasarımı commit'le
 
-Yeni ana sayfa, logo, yıllık özet sayfası, fiyat sayfaları ve dosya temizliği bilgisayarında hazır ama henüz commit edilmedi. Canlı site hâlâ eski hâlinde.
+Perde dilindeki yeni herkese açık yüz (ana sayfa, giriş, gizlilik, `/fiyatlar`) https://subsense.kutluhangil.dev adresinde yayında ama henüz commit edilmedi. Yayın push ile değil, `apps/web/scripts/deploy.sh` ile olur.
 
-1. İstersen önce yerelde bak: Terminal'de `cd /Volumes/ProjectClaude/SubSense/apps/web && npm run dev`, sonra tarayıcıda http://localhost:5180.
-2. Claude Code'a şunu yaz: **"commit at, push et"**.
-3. Push'tan 1–2 dakika sonra https://sub-sense-ashy.vercel.app adresini yenile.
+1. Claude Code'a şunu yaz: **"commit at, push et"**.
+2. Sonraki güncellemelerde: `cd /Volumes/ProjectClaude/SubSense/apps/web && ./scripts/deploy.sh` (test eder, derler, sunucuya gönderir).
 
-**Bittiğini nasıl anlarsın:** Ana sayfada yeni logo görünür ve https://sub-sense-ashy.vercel.app/fiyatlar açılır.
+**Bittiğini nasıl anlarsın:** GitHub'da son commit yeni tasarımı içerir; https://subsense.kutluhangil.dev/health `ok` döner.
 
 ## 2. Fiyatlara göz at
 
-Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki üç tablo ne durumda olduğumuzu gösteriyor.
+Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki üç tablo ne durumda olduğumuzu gösteriyor (son kontrol 3 Aralık 2026).
+
+Fiyatlar artık canlı: site her yayında `https://subsense.kutluhangil.dev/price-catalog.json` dosyasını üretiyor, web ve Android uygulaması bunu 12 saatte bir okuyor. Bir fiyatı düzeltip siteyi yayınlamak yeter, mağazaya yeni sürüm gerekmez.
 
 ### Kaynaktan doğrulananlar (bir şey yapmana gerek yok)
 
@@ -36,7 +37,9 @@ Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki
 | Spotify | Bireysel ₺115, Duo ₺159, Aile ₺199, Öğrenci ₺60 | spotify.com |
 | Apple Music | Bireysel ₺89,99, Aile ₺149,99, Öğrenci ₺49,99 | apple.com |
 | Amazon Prime / Prime Video | ₺69,90 | amazon.com.tr |
-| YouTube Premium, Disney+ | değişmedi | kendi sayfaları |
+| Netflix | Temel ₺259,99, Standart ₺389,99, Premium ₺499,99 | birden çok haber (3 Eki 2026 zammı) |
+| YouTube Premium | Bireysel ₺119,99, Aile ₺239,99, Öğrenci ₺79,99 | youtube.com |
+| Disney+ | Reklamlı ₺249,90 (yıllık ₺2.499), Reklamsız ₺449,90 (yıllık ₺4.499) | disneyplus.com |
 | PlayStation Plus | Essential ₺400, Extra ₺600, Deluxe ₺710 | playstation.com |
 | Microsoft 365 | Bireysel ₺329,99, Aile ₺409,99 | microsoft.com |
 | Google Workspace | Starter ₺71,20, Standard ₺142,40, Plus ₺223,70 (kişi başı) | workspace.google.com |
@@ -50,14 +53,16 @@ Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki
 
 | Servis | Yazdığım fiyat | Neden emin değilim | Nereden bakarsın |
 |---|---|---|---|
-| Netflix | ₺259,99 / ₺389,99 / ₺499,99 | Tek haber (ShiftDelete, 3 Eki 2026); başka siteler eski fiyatı yazıyor | netflix.com/signup/planform |
+| ChatGPT Plus | ₺999,99 | App Store fiyatı (22 Kas 2026); web'de dolar + KDV | ChatGPT uygulaması → Yükselt |
+| Claude Pro | ₺999,99 | App Store fiyatı (20 Eki 2026); web'de dolar + KDV | Claude uygulaması → Yükselt |
+| Hepsiburada Premium | ₺69,90 (yıllık ₺538) | Haber zam tarihinin yılını net yazmıyor; HBO Max 16 Aralık'tan sonra pakette yok | hepsiburada.com/premium |
 | Tabii | Premium ₺99 | Tek haber (Hürriyet); resmî site yalnız dolar fiyatı gösterdi | tabii.com |
 
 Rakam yanlışsa Claude Code'a "Netflix Standart fiyatı ₺X olmuş, düzelt" demen yeterli.
 
 ### Doğrulanamayanlar (eski değer duruyor)
 
-ChatGPT (₺499 ile ₺999 arası çelişkili haberler; resmî sayfa yalnız dolar gösteriyor), Claude, Discord, Canva (yalnız yıllık ₺1.920 doğrulandı), Crunchyroll, Audible, Nintendo, Twitch, Duolingo, Trendyol Elite, Hepsiburada Premium.
+Discord (bulunan ₺104,99 fiyatı 2024'ten), Canva (yalnız yıllık ₺1.920 doğrulandı), Crunchyroll, Audible, Nintendo, Twitch, Duolingo, Trendyol Elite.
 
 Bunların çoğu fiyatı yalnız uygulama içinde ya da giriş yaptıktan sonra gösteriyor. Kullandığın bir servisin fiyatını biliyorsan söyle, işleyeyim.
 
@@ -67,8 +72,10 @@ Bunların çoğu fiyatı yalnız uygulama içinde ya da giriş yaptıktan sonra 
 
 Google Play'e yüklenecek paket için iki dosya gerekiyor; ikisi de gizli olduğu için repoda yok.
 
-1. [Firebase Console → Proje ayarları](https://console.firebase.google.com/project/subsense-andorid-app/settings/general) → "Uygulamalarınız" → Android uygulaması → **google-services.json** indir.
-2. İndirdiğin dosyayı şuraya koy: `apps/android/app/google-services.json`
+1. `google-services.json` hazır: İndirilenler'deki dosyayı `apps/android/app/` ve `SubSense-AndroidApp/android/app/` klasörlerine koydum (git dışı).
+2. Telefonda Google ile girişin çalışması için imza parmak izleri Firebase'de olmalı. Terminal'de (anahtar dosyasının yolunu ve adını kendi dosyanla değiştir):
+   `keytool -list -v -keystore apps/android/<anahtar>.jks -alias <takma-ad> | grep -E 'SHA1|SHA256'`
+   Çıkan iki satırı [Firebase Console → Proje ayarları → Android uygulaması](https://console.firebase.google.com/project/subsense-andorid-app/settings/general) → **Parmak izi ekle** ile ekle. Play'den dağıtıyorsan Play Console → Kurulum → Uygulama bütünlüğü sayfasındaki **uygulama imzalama anahtarı** SHA-1 ve SHA-256'yı da ekle.
 3. Play'e ilk yüklemede kullandığın `keystore.properties` dosyasını ve `.jks` anahtar dosyasını `apps/android/` klasörüne kopyala. Bu dosyalar diskteki projelerde yok (eski `SubSense-AndroidApp` klasörüne baktım), sakladığın yerden almalısın. **Yeni anahtar üretme:** Play'deki uygulama eski anahtarla imzalı, farklı anahtarla güncelleme yüklenmez.
 4. Terminal'de: `cd /Volumes/ProjectClaude/SubSense/apps/web && npm run android:aab`
 5. Çıkan dosya: `apps/android/app/build/outputs/bundle/release/app-release.aab`. Bunu [Play Console](https://play.google.com/console) → SubSense → Üretim → Yeni sürüm oluştur ekranına yükle.
@@ -77,9 +84,9 @@ Google Play'e yüklenecek paket için iki dosya gerekiyor; ikisi de gizli olduğ
 
 Takılırsan dosyaları koyduktan sonra Claude Code'a "Android imzalı paketi üret" yaz.
 
-## 4. Apple ile giriş (web)
+## 4. Apple ile giriş (web + Android)
 
-Kod hazır ama kapalı; Apple tarafı kurulmadan düğme hata verir.
+Kod hazır. Site ve Android uygulaması Firebase'e Apple'ın açık olup olmadığını soruyor; aşağıdaki adımlar bitince düğme iki yerde de kendiliğinden görünür, yeni sürüm gerekmez.
 
 1. [Apple Developer → Identifiers](https://developer.apple.com/account/resources/identifiers/list/serviceId) → sağ üstten **Services IDs** seç → **+** → kimlik: `com.subsense.apps.web`, "Sign in with Apple" kutusunu işaretle, kaydet.
 2. Az önce oluşturduğun Service ID'ye tıkla → **Configure**:
@@ -87,7 +94,6 @@ Kod hazır ama kapalı; Apple tarafı kurulmadan düğme hata verir.
    - Return URLs: `https://subsense-andorid-app.firebaseapp.com/__/auth/handler`
 3. Sol menüden **Keys → +** → "Sign in with Apple" işaretle → oluştur → `.p8` dosyasını indir (yalnız bir kez indirilir). Ekrandaki **Key ID**'yi ve sağ üstteki **Team ID**'yi not et.
 4. [Firebase Console → Authentication → Sign-in method](https://console.firebase.google.com/project/subsense-andorid-app/authentication/providers) → **Apple** → etkinleştir → Service ID, Team ID, Key ID ve `.p8` dosyasının içeriğini yapıştır → kaydet.
-5. [Vercel](https://vercel.com) → `sub-sense` projesi → Settings → Environment Variables → ad `VITE_APPLE_SIGN_IN`, değer `1` → kaydet → Deployments → son yayında **Redeploy**.
 
 **Bittiğini nasıl anlarsın:** Giriş sayfasında "Apple ile devam et" düğmesi görünür ve Apple hesabınla giriş yapabilirsin.
 

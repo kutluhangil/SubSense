@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/source-serif-4";
+@import "./landing.css";
+@import "./panel.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -54,7 +56,7 @@
   --dot: rgba(192, 193, 255, 0.06);
 }
 
-@theme {
+@theme inline {
   --font-serif: "Source Serif 4 Variable", "New York", ui-serif, Georgia, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --color-bg: var(--bg);
@@ -155,12 +157,6 @@ textarea.field { padding: 10px 14px; line-height: 1.45; }
 .inline-field { background: transparent; border: 0; outline: none; text-align: right; color: var(--label-2); font-size: 17px; min-width: 0; }
 .inline-field:focus { color: var(--label); }
 
-/* Gradient headline (dark sections only). */
-.grad-text {
-  background: linear-gradient(100deg, #8083ff 0%, #c0c1ff 45%, #f1d4ff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-
 /* Activity-style rings draw in once. */
 .ring-draw { animation: ring 1.1s var(--ease-apple) both; animation-delay: calc(var(--i, 0) * 120ms); }
 @keyframes ring { from { stroke-dashoffset: var(--len); } }
@@ -172,68 +168,10 @@ textarea.field { padding: 10px 14px; line-height: 1.45; }
 .rise { animation: rise .8s var(--ease-apple) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-/* Landing: small orbit above the price section. */
-.orbit-turn { animation: spin linear infinite; }
-.orbit-beat { transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-out infinite; }
-
-/* Spotlight card: a hue-shifting light follows the pointer along the border and the surface. */
-.glow-card {
-  --radius: 20; --border: 3; --size: 200; --backdrop: hsl(0 0% 60% / 0.12);
-  --border-size: calc(var(--border) * 1px); --spotlight-size: calc(var(--size) * 1px);
-  --hue: calc(var(--base) + (var(--xp, 0) * var(--spread, 0)));
-  position: relative; border-radius: calc(var(--radius) * 1px);
-  border: var(--border-size) solid var(--backdrop);
-  background-color: var(--backdrop);
-  background-image: radial-gradient(var(--spotlight-size) var(--spotlight-size) at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px), hsl(var(--hue, 210) 100% 70% / 0.1), transparent);
-  background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
-  background-position: 50% 50%; background-attachment: fixed;
-  box-shadow: 0 1rem 2rem -1rem black;
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-}
-[data-glow]::before, [data-glow]::after {
-  pointer-events: none; content: ""; position: absolute; inset: calc(var(--border-size) * -1);
-  border: var(--border-size) solid transparent; border-radius: calc(var(--radius) * 1px);
-  background-attachment: fixed; background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
-  background-repeat: no-repeat; background-position: 50% 50%;
-  mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
-  mask-clip: padding-box, border-box; mask-composite: intersect;
-}
-[data-glow]::before {
-  background-image: radial-gradient(calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px), hsl(var(--hue, 210) 100% 50% / 1), transparent 100%);
-  filter: brightness(2);
-}
-[data-glow]::after {
-  background-image: radial-gradient(calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px), hsl(0 100% 100% / 1), transparent 100%);
-}
-[data-glow] [data-glow] {
-  position: absolute; inset: 0; will-change: filter; border-radius: calc(var(--radius) * 1px);
-  filter: blur(calc(var(--border-size) * 10)); background: none; pointer-events: none; border: none;
-}
-[data-glow] > [data-glow]::before { inset: -10px; border-width: 10px; }
-
 /* Neural-Vault live dot */
 .live-dot { position: relative; width: 7px; height: 7px; border-radius: 9999px; background: var(--green); }
 .live-dot.on::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 1.5px solid var(--green); animation: live 2.6s ease-out infinite; }
 @keyframes live { from { transform: scale(.5); opacity: .9 } to { transform: scale(1.9); opacity: 0 } }
-
-/* Orbit specimen: one orchestrated entrance, then quiet ambient motion. */
-.orbit .orbit-tick { opacity: 0; animation: tick-in .5s var(--ease-apple) forwards; animation-delay: calc(var(--i) * 18ms); }
-@keyframes tick-in { to { opacity: 1; } }
-.orbit .orbit-draw { stroke-dashoffset: 0; animation: draw 1.4s var(--ease-apple) both; }
-@keyframes draw { from { stroke-dashoffset: var(--len); } }
-.orbit .orbit-fade { animation: fade .9s var(--ease-apple) .3s both; }
-.orbit .orbit-hand { transform-box: view-box; transform-origin: 0 0; animation: sweep 1.6s cubic-bezier(.2,.8,.2,1) .2s both; }
-@keyframes sweep { from { transform: rotate(-90deg); opacity: 0; } 15% { opacity: 1; } to { transform: rotate(var(--to)); } }
-.orbit .orbit-node { transform-box: fill-box; animation: fly 1s cubic-bezier(.2,.9,.25,1.05) both; animation-delay: calc(500ms + var(--i) * 70ms); }
-@keyframes fly { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.25); } to { opacity: 1; transform: none; } }
-.orbit .orbit-hover { transform-box: view-box; transition: transform .25s var(--ease-apple), opacity .2s; }
-.orbit .orbit-spin { transform-box: view-box; animation: spin 90s linear infinite; }
-.orbit .orbit-spin-slow { transform-box: view-box; animation: spin 60s linear infinite, fade 1.2s var(--ease-apple) .6s both; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.orbit .orbit-breathe { animation: breathe 7s ease-in-out infinite; }
-@keyframes breathe { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
-.orbit .orbit-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out infinite 1.8s; }
-@keyframes pulse { from { transform: scale(.6); opacity: .45; } to { transform: scale(2.2); opacity: 0; } }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

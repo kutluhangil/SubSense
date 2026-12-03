@@ -1,5 +1,5 @@
 import { useI } from '../ui/strings'
-import { PageHead } from '../ui/kit'
+import { Accent } from '../ui/landing/accent'
 
 type Doc = { title: string; updated: string; blocks: [string, string][] }
 
@@ -50,14 +50,20 @@ const DELETION: Record<'tr' | 'en', Doc> = {
 export function Legal({ kind }: { kind: 'privacy' | 'deletion' }) {
   const { lang } = useI()
   const doc = (kind === 'privacy' ? PRIVACY : DELETION)[lang]
+  const last = doc.title.split(' ').pop() ?? doc.title
   return (
-    <div>
-      <PageHead title={doc.title} lede={doc.updated} />
-      <article className="mx-auto mt-12 max-w-[680px] space-y-3 px-4 sm:px-6">
+    <div className="pd-wrap pb-[clamp(64px,8vw,112px)] pt-36 sm:pt-44">
+      <header className="pd-head !mb-[clamp(32px,4vw,56px)]">
+        <div>
+          <p className="pd-eyebrow">{doc.updated}</p>
+          <h1 className="text-[length:var(--h2)] !leading-[0.95] !tracking-[-0.045em]"><Accent text={doc.title} word={last} /></h1>
+        </div>
+      </header>
+      <article className="max-w-[880px]">
         {doc.blocks.map(([h, p]) => (
-          <section key={h} className="card p-6">
-            <h2 className="text-[20px] font-semibold tracking-[-0.016em] text-label">{h}</h2>
-            <p className="mt-2 text-[17px] leading-[1.6] text-label-2">{p}</p>
+          <section key={h} className="grid gap-2 border-t border-[var(--line)] py-7 md:grid-cols-[220px_minmax(0,1fr)] md:gap-10">
+            <h2 className="text-[17px] !tracking-[-0.02em]">{h}</h2>
+            <p className="max-w-[60ch] text-[16px] leading-[1.6] text-[var(--ink-2)]">{p}</p>
           </section>
         ))}
       </article>

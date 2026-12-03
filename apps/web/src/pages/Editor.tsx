@@ -97,7 +97,7 @@ function EditorSheet({ id, draft, onClose }: { id?: string; draft?: Partial<NewS
       <Sheet title={t('ed.add')} onClose={onClose}>
         <div className="relative mt-2">
           <Search size={18} strokeWidth={2} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-label-3" />
-          <input data-autofocus className="field pl-11" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ed.findPh')} aria-label={t('ed.find')} />
+          <input data-autofocus className="field !pl-11" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('ed.findPh')} aria-label={t('ed.find')} />
         </div>
         <div className="grouped mt-4">
           {query.trim() && (

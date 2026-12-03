@@ -3,8 +3,8 @@
 <img src="docs/media/hero.svg" alt="SubSense — the same subscription list on the web, in the Mac menu bar and on an Android widget" width="100%">
 
 <p>
-  <a href="https://sub-sense-ashy.vercel.app"><img alt="Live" src="https://img.shields.io/badge/live-open%20SubSense-3ddc97?style=for-the-badge&labelColor=234a3c"></a>
-  <a href="https://sub-sense-ashy.vercel.app/fiyatlar"><img alt="Price pages" src="https://img.shields.io/badge/price%20pages-%2Ffiyatlar-ffb547?style=for-the-badge&labelColor=234a3c"></a>
+  <a href="https://subsense.kutluhangil.dev"><img alt="Live" src="https://img.shields.io/badge/live-open%20SubSense-3ddc97?style=for-the-badge&labelColor=234a3c"></a>
+  <a href="https://subsense.kutluhangil.dev/fiyatlar"><img alt="Price pages" src="https://img.shields.io/badge/price%20pages-%2Ffiyatlar-ffb547?style=for-the-badge&labelColor=234a3c"></a>
   <img alt="Platforms" src="https://img.shields.io/badge/web%20%C2%B7%20mac%20%C2%B7%20android-one%20codebase-7aa7ff?style=for-the-badge&labelColor=234a3c">
   <img alt="Price" src="https://img.shields.io/badge/price-free%2C%20forever-3ddc97?style=for-the-badge&labelColor=234a3c">
 </p>
@@ -69,7 +69,7 @@ The logic is plain TypeScript under `apps/web/src/core/lib/`, covered by unit te
 
 ```mermaid
 flowchart LR
-  WEB[apps/web<br/>Vite · React 19 · Tailwind 4 · zustand] --> V[Vercel<br/>static app + /fiyatlar pages]
+  WEB[apps/web<br/>Vite · React 19 · Tailwind 4 · zustand] --> V[Home server<br/>nginx + Cloudflare Tunnel<br/>static app + /fiyatlar pages]
   WEB --> T[apps/desktop<br/>Tauri 2 · menu bar title · notifications]
   WEB --> C[apps/android<br/>Capacitor 6 · widget · local notifications]
   WEB <-. optional .-> FB[(Firebase<br/>Auth + Firestore)]
@@ -119,7 +119,7 @@ npm run android:aab    # release bundle
 cd ../desktop && npm run build   # macOS app
 ```
 
-Firebase config lives in the app; `.env.local` only carries build flags: `VITE_APPLE_SIGN_IN` (show Sign in with Apple) and `VITE_MAS` (Mac App Store build).
+Firebase config lives in the app; `.env.local` only carries the build flag `VITE_MAS` (Mac App Store build). Sign in with Apple shows up by itself once the provider is enabled in Firebase. Live prices: the build writes `dist/price-catalog.json`, which the web and Android apps fetch.
 
 ```
 apps/web/src/core/   types, data (catalogue, price table, currencies), lib (pure logic), store (zustand)
@@ -131,9 +131,7 @@ apps/android/        Android shell (Capacitor 6) with the widget
 docs/                plan, image prompts, marketing notes
 ```
 
-Pushing to `main` deploys `apps/web` on Vercel. A security review workflow runs on pull requests.
-
-The same build also runs on the home server behind a Cloudflare Tunnel at [aboneyim.kutluhangil.dev](https://aboneyim.kutluhangil.dev): `apps/web/scripts/deploy.sh` tests, builds and ships it (`apps/web/deploy/`; the tunnel token stays in the git-ignored `deploy/tunnel.env`).
+The web app runs on a home server behind a Cloudflare Tunnel at [subsense.kutluhangil.dev](https://subsense.kutluhangil.dev). `apps/web/scripts/deploy.sh` tests, builds and ships it as an nginx container (`apps/web/deploy/`; the tunnel token stays in the git-ignored `deploy/tunnel.env`). A push does not deploy by itself. A security review workflow runs on pull requests.
 
 <div align="center">
 <br>

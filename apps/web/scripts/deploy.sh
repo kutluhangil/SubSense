@@ -1,11 +1,11 @@
 #!/bin/zsh
 # Web uygulamasını derler, sınar ve macmini-server'da Cloudflare Tunnel arkasında çalıştırır:
-# aboneyim -> https://aboneyim.kutluhangil.dev. Port açmaz. Commit/push yapmaz.
+# subsense -> https://subsense.kutluhangil.dev. Port açmaz. Commit/push yapmaz.
 #   apps/web/scripts/deploy.sh
 # Tünel anahtarı deploy/tunnel.env'de (git dışı; sunucu-yayin skill'i, 2. adım).
 set -euo pipefail
 root=${0:A:h:h}
-host=aboneyim.kutluhangil.dev
+host=subsense.kutluhangil.dev
 [[ -f $root/deploy/tunnel.env ]] || { echo "deploy/tunnel.env yok (sunucu-yayin skill'i, 2. adım)" >&2; exit 1; }
 
 cd "$root"
@@ -24,5 +24,5 @@ for i in {1..20}; do
   fi
   sleep 3
 done
-echo "sağlık denetimi geçmedi; günlük: docker --context macmini logs aboneyim-cloudflared-1 | tail" >&2
+echo "sağlık denetimi geçmedi; günlük: docker --context macmini logs subsense-cloudflared-1 | tail" >&2
 exit 1

@@ -136,6 +136,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
       TR: { tiers: [
         { name: 'Standart (Reklamlı)', nameLocalized: 'Standart (Reklamlı)', price: 249.90 },
         { name: 'Premium (Reklamsız)', nameLocalized: 'Premium (Reklamsız)', price: 449.90 },
+        { name: 'Standart (Yıllık)', nameLocalized: 'Standart (Yıllık)', price: 2499, cycle: 'Yearly' },
+        { name: 'Premium (Yıllık)', nameLocalized: 'Premium (Yıllık)', price: 4499, cycle: 'Yearly' },
       ] },
     },
     milestones: [
@@ -724,7 +726,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Pro', price: 200.00 },
       ] },
       TR: { tiers: [
-        { name: 'Plus', nameLocalized: 'Plus', price: 649.99 },
+        { name: 'Plus', nameLocalized: 'Plus', price: 999.99 },
       ] },
     },
     milestones: [
@@ -761,7 +763,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Team', price: 30.00 },
       ] },
       TR: { tiers: [
-        { name: 'Pro', nameLocalized: 'Pro', price: 699.99 },
+        { name: 'Pro', nameLocalized: 'Pro', price: 999.99 },
       ] },
     },
     milestones: [
@@ -1480,7 +1482,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     founders: 'Hanzade Doğan Boyner',
     ceo: 'Nilhan Onal Gökçetekin (Hepsiburada)',
     globalUserCount: '12M+ (HB)',
-    startingAt: 59.90,
+    startingAt: 69.90,
     startingCurrency: 'TRY',
     website: 'https://www.hepsiburada.com/premium',
     description: [
@@ -1489,8 +1491,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       TR: { tiers: [
-        { name: 'Aylık', nameLocalized: 'Aylık', price: 59.90 },
-        { name: 'Yıllık', nameLocalized: 'Yıllık', price: 479, cycle: 'Yearly' },
+        { name: 'Aylık', nameLocalized: 'Aylık', price: 69.90 },
+        { name: 'Yıllık', nameLocalized: 'Yıllık', price: 538, cycle: 'Yearly' },
       ] },
     },
     milestones: [

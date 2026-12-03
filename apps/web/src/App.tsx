@@ -10,9 +10,11 @@ import { computeTotals, upcoming } from './core/lib/derive'
 import { formatMoney } from './core/lib/format'
 import { App as NativeApp } from '@capacitor/app'
 import { StatusBar, Style } from '@capacitor/status-bar'
-import { Footer, MobileNav, Palette, TopBar } from './ui/chrome'
+import { Palette } from './ui/chrome'
+import { PanelShell } from './ui/panel/shell'
+import { PublicFooter, PublicNav, scrollToId, useReveal } from './ui/landing/shell'
 import { go, useOverlay, useRoute, useThemeEffect } from './ui/kit'
-import { Landing } from './pages/Landing'
+import { Landing, useLandingNav } from './pages/Landing'
 import { Overview } from './pages/Overview'
 import { Subscriptions } from './pages/Subscriptions'
 import { Calendar } from './pages/Calendar'
@@ -36,6 +38,7 @@ export default function App() {
   const rates = useRates((s) => s.rates)
   const catalogVersion = useCatalog((s) => s.version)
   const show = useOverlay((s) => s.show)
+  const landingNav = useLandingNav()
   const inApp = Boolean(uid || onboarded || isDesktop)
   // The web always opens on the landing page until someone signs in; the Mac and Android shells go straight in.
   const skipLanding = Boolean(uid) || isDesktop || (isNative && onboarded)
@@ -90,7 +93,7 @@ export default function App() {
     if (!isNative) return
     const isDark = document.documentElement.dataset.theme === 'dark'
     void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light }).catch(() => {})
-    void StatusBar.setBackgroundColor({ color: isDark ? '#0d0e12' : '#fbf9fe' }).catch(() => {})
+    void StatusBar.setBackgroundColor({ color: isDark ? '#111110' : '#ebe9e5' }).catch(() => {})
   }, [dark])
 
   useEffect(() => {
@@ -105,28 +108,44 @@ export default function App() {
   }, [])
 
   const showApp = inApp && !PUBLIC.has(page)
+  const publicFace = PUBLIC.has(page) && !(page === 'home' && skipLanding)
+  useReveal(publicFace ? page : null)
+
+  if (publicFace) {
+    return (
+      <div className="pd">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-[var(--ink)] focus:px-4 focus:py-2 focus:text-[var(--bg)]">{settings.language === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+        <PublicNav page={page} inApp={inApp} sections={page === 'home' ? landingNav : []} />
+        <main id="main" className="pd-main">
+          {page === 'home' && <Landing />}
+          {page === 'auth' && <Auth />}
+          {page === 'privacy' && <Legal kind="privacy" />}
+          {page === 'deletion' && <Legal kind="deletion" />}
+        </main>
+        {page !== 'auth' && <PublicFooter onStart={() => (page === 'home' ? scrollToId('basla') : go('auth'))} />}
+        <ServiceSheet />
+      </div>
+    )
+  }
+
   return (
-    <div className="flex min-h-dvh flex-col text-label">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-50 focus:rounded-full focus:bg-tint focus:px-4 focus:py-2 focus:text-on-tint">Skip to content</a>
-      <TopBar page={page} inApp={inApp && page !== 'home' && page !== 'auth'} />
-      <main id="main" className="flex-1">
-        {page === 'home' && !skipLanding && <Landing />}
-        {page === 'auth' && <Auth />}
-        {page === 'privacy' && <Legal kind="privacy" />}
-        {page === 'deletion' && <Legal kind="deletion" />}
-        {showApp && page === 'overview' && <Overview />}
-        {showApp && page === 'subs' && <Subscriptions />}
-        {showApp && page === 'calendar' && <Calendar />}
-        {showApp && page === 'insights' && <Insights />}
-        {showApp && page === 'discover' && <Discover />}
-        {showApp && page === 'wrapped' && <Wrapped />}
-        {showApp && page === 'settings' && <Settings />}
-      </main>
-      {page !== 'auth' && <Footer />}
-      {showApp && <MobileNav page={page} />}
-      <Editor />
-      <ServiceSheet />
-      <Palette />
-    </div>
+    <>
+      {showApp && (
+        <PanelShell page={page}>
+          {page === 'overview' && <Overview />}
+          {page === 'subs' && <Subscriptions />}
+          {page === 'calendar' && <Calendar />}
+          {page === 'insights' && <Insights />}
+          {page === 'discover' && <Discover />}
+          {page === 'wrapped' && <Wrapped />}
+          {page === 'settings' && <Settings />}
+        </PanelShell>
+      )}
+      <div className="pd pn-layer">
+        <Editor />
+        <ServiceSheet />
+        <Palette />
+      </div>
+    </>
   )
 }

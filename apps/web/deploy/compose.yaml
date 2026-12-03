@@ -1,12 +1,12 @@
-# Aboneyim web, macmini-server'da. Port açmaz; dışarıya yalnız Cloudflare Tunnel ile
-# (aboneyim -> aboneyim.kutluhangil.dev). Kurulum ve güncelleme: scripts/deploy.sh
-name: aboneyim
+# SubSense web, macmini-server'da. Port açmaz; dışarıya yalnız Cloudflare Tunnel ile
+# (subsense -> subsense.kutluhangil.dev). Kurulum ve güncelleme: scripts/deploy.sh
+name: subsense
 services:
   site:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    image: aboneyim-site:latest
+    image: subsense-site:latest
     restart: unless-stopped
     read_only: true
     tmpfs: [/tmp]

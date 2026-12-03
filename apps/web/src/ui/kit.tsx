@@ -98,16 +98,6 @@ export function Mark({ size = 28 }: { size?: number }) {
 }
 
 // ── Layout ──────────────────────────────────────────────────────────────────
-export function PageHead({ title, lede, children }: { title: string; lede?: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="mx-auto max-w-[820px] px-5 pt-32 text-center sm:pt-36">
-      <h1 className="t-display text-label">{title}</h1>
-      {lede && <p className="t-subhead mx-auto mt-4 max-w-[34em]">{lede}</p>}
-      {children && <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
-    </header>
-  )
-}
-
 export function GroupTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-2.5 flex items-baseline justify-between px-1">
@@ -172,7 +162,7 @@ export function Sheet({ title, onClose, children, width = 560, primary }: { titl
     }
   }, [onClose])
   return (
-    <div className="fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="pn-scrim fade-in fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={title} className="outline-none sheet-in no-scrollbar max-h-[94dvh] w-full overflow-y-auto rounded-t-[22px] bg-bg-2 shadow-2xl sm:rounded-[22px]" style={{ maxWidth: width }}>
         <div className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-bg-2/85 px-4 py-3 backdrop-blur-xl">
           <button type="button" onClick={onClose} className="justify-self-start rounded-full px-2 py-1 text-[17px] text-tint">{primary ? t2('cancel') : t2('done')}</button>
@@ -223,38 +213,4 @@ export function useFlash(ms = 2400): [boolean, () => void] {
     return () => clearTimeout(t)
   }, [on, ms])
   return [on, () => setOn(true)]
-}
-
-// ── Neural-Vault editorial pieces ──────────────────────────────────────────
-/** Gemini illustration, in the light or dark drawing that matches the surface it sits on. */
-export function Art({ name, size, dark, className = '' }: { name: string; size: number; dark?: boolean; className?: string }) {
-  const themeDark = useIsDark()
-  const d = dark ?? themeDark
-  return <img src={`/art/${name}${d ? '-dark' : ''}.webp`} alt="" width={size} height={size} loading="lazy" className={className} />
-}
-
-export function Ornament() {
-  return (
-    <div className="flex items-center justify-center gap-4" aria-hidden>
-      <span className="h-px w-16 bg-sep sm:w-24" />
-      <svg width="30" height="30" viewBox="0 0 30 30" className="text-tint">
-        <circle cx="15" cy="15" r="10.5" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="1.5 3" />
-        <circle cx="15" cy="15" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.1" />
-        <circle cx="15" cy="15" r="1.7" fill="currentColor" />
-        <circle cx="22.4" cy="7.6" r="1.9" fill="currentColor" />
-      </svg>
-      <span className="h-px w-16 bg-sep sm:w-24" />
-    </div>
-  )
-}
-
-/** Ornament + centered serif title, the section rhythm of the site. */
-export function Section({ title, children, wide = false }: { title: string; children: ReactNode; wide?: boolean }) {
-  return (
-    <section className={`mx-auto mt-24 px-4 sm:px-6 ${wide ? 'max-w-[1080px]' : 'max-w-[860px]'}`}>
-      <Ornament />
-      <h2 className="t-section mt-5 text-center text-label">{title}</h2>
-      <div className="mt-10">{children}</div>
-    </section>
-  )
 }

@@ -70,11 +70,11 @@ export const PRICING: Record<string, Plan[]> = {
     { name: 'Go+', usd: 12.99 },
   ],
   'ChatGPT Plus': [
-    { name: 'Plus', usd: 20, blurb: 'GPT-5, more limits', regional: { EUR: 22, GBP: 19, INR: 1999, BRL: 97, TRY: 800 } },
+    { name: 'Plus', usd: 20, blurb: 'GPT-5, more limits', regional: { EUR: 22, GBP: 19, INR: 1999, BRL: 97, TRY: 999.99 } },
     { name: 'Pro', usd: 200, blurb: 'Unlimited, research', regional: { EUR: 229, GBP: 200 } },
   ],
   Claude: [
-    { name: 'Pro', usd: 20, blurb: 'More usage, projects', regional: { EUR: 18, GBP: 18 } },
+    { name: 'Pro', usd: 20, blurb: 'More usage, projects', regional: { EUR: 18, GBP: 18, TRY: 999.99 } },
     { name: 'Max', usd: 100, blurb: '5–20× more usage' },
   ],
   Gemini: [{ name: 'AI Pro', usd: 19.99, regional: { EUR: 21.99, GBP: 18.99, INR: 1950, TRY: 650 } }],

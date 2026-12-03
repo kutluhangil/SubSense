@@ -1,11 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import { ExternalLink, Plus, Search } from 'lucide-react'
 import { useApp } from '../core/store/app'
 import { useCatalog } from '../core/store/catalog'
 import { EXPLORE_CATALOG, EXPLORE_CATEGORY_ORDER, appCategoryFor, effectivePricing, exploreService, exploreStartPrice, localizedExplore } from '../core/data/explore'
 import { formatMoney, isoInDays } from '../core/lib/format'
 import { useI } from '../ui/strings'
-import { Art, Glyph, GroupTitle, PageHead, Segmented, Sheet, useOverlay } from '../ui/kit'
+import { Glyph, Segmented, Sheet, useOverlay } from '../ui/kit'
+import { Card, Empty, PanelHead } from '../ui/panel/parts'
+import { usePageLabel } from '../ui/panel/shell'
 
 const CAT_TR: Record<string, string> = {
   Streaming: 'Dizi ve film', Music: 'Müzik', Design: 'Tasarım', AI: 'Yapay zekâ araçları', SaaS: 'Yazılım', Gaming: 'Oyun', Community: 'Topluluk', Shopping: 'Alışveriş', Turkish: 'Yerli platformlar',
@@ -15,48 +17,63 @@ export function Discover() {
   const { t, lang } = useI()
   const base = useApp((s) => s.settings.baseCurrency)
   const show = useOverlay((s) => s.show)
+  const label = usePageLabel('discover')
   useCatalog((s) => s.version)
   const [q, setQ] = useState('')
+  const [cat, setCat] = useState('all')
   const currency = base === 'TRY' || lang === 'tr' ? 'TRY' : base
+  const catName = (key: string, fallback: string) => (lang === 'tr' ? CAT_TR[key] ?? fallback : fallback)
 
   const groups = useMemo(() => {
     const k = q.trim().toLocaleLowerCase()
-    return EXPLORE_CATEGORY_ORDER.map((c) => ({ ...c, items: EXPLORE_CATALOG.filter((s) => s.category === c.key && (!k || s.name.toLocaleLowerCase().includes(k))) })).filter((g) => g.items.length)
-  }, [q])
+    return EXPLORE_CATEGORY_ORDER
+      .filter((c) => cat === 'all' || c.key === cat)
+      .map((c) => ({ ...c, items: EXPLORE_CATALOG.filter((s) => s.category === c.key && (!k || s.name.toLocaleLowerCase().includes(k))) }))
+      .filter((g) => g.items.length)
+  }, [q, cat])
+  let n = 0
 
   return (
-    <div>
-      <PageHead title={t('dis.title')} lede={t('dis.lede', { n: EXPLORE_CATALOG.length })} />
-      <div className="mx-auto mt-12 max-w-[1040px] px-4 sm:px-6">
-        <div className="relative mx-auto max-w-[560px]">
-          <Search size={18} strokeWidth={2} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-label-3" />
-          <input className="field pl-11" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('dis.search')} aria-label={t('dis.search')} />
-        </div>
-        <div className="mt-12 space-y-12">
-          {groups.length === 0 && <div className="text-center text-label-3"><Art name="no-results" size={180} className="mx-auto" /><p className="mt-2">{t('dis.none')}</p></div>}
-          {groups.map((g) => (
-            <section key={g.key}>
-              <GroupTitle>{lang === 'tr' ? CAT_TR[g.key] ?? g.label : g.label}</GroupTitle>
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-                {g.items.map((s) => {
-                  const p = exploreStartPrice(s, currency)
-                  return (
-                    <button key={s.name} type="button" onClick={() => show({ kind: 'service', name: s.name })}
-                      className="card flex flex-col items-center gap-3 px-2 pb-4 pt-5 text-center transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98]">
-                      <Glyph name={s.name} size={60} color={s.accent} />
-                      <span className="w-full">
-                        <span className="block truncate text-[14px] font-medium text-label">{s.name}</span>
-                        <span className="num block text-[12.5px] text-label-3">{formatMoney(p.amount, p.currency)}</span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-            </section>
+    <>
+      <PanelHead eyebrow={label} title={t('pn.dis.title')} accent={t('pn.dis.accent')} lede={t('dis.lede', { n: EXPLORE_CATALOG.length })} />
+      <Card i={2} className="!p-4 sm:!p-5">
+        <label className="relative block">
+          <Search size={17} strokeWidth={2} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--ink-3)]" />
+          <input className="pn-field" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('dis.search')} aria-label={t('dis.search')} />
+        </label>
+        <div className="no-scrollbar -mx-1 mt-3 flex gap-2 overflow-x-auto px-1">
+          {[{ key: 'all', label: t('subs.all') }, ...EXPLORE_CATEGORY_ORDER].map((c) => (
+            <button key={c.key} type="button" className="pn-chip" aria-pressed={cat === c.key} onClick={() => setCat(c.key)}>{c.key === 'all' ? c.label : catName(c.key, c.label)}</button>
           ))}
         </div>
-      </div>
-    </div>
+      </Card>
+
+      {groups.length === 0 && <Card i={3} className="mt-4"><Empty title={t('dis.none')} /></Card>}
+      {groups.map((g) => (
+        <section key={g.key} className="mt-9">
+          <div className="pn-rise mb-4 flex items-baseline justify-between" style={{ '--i': 3 } as CSSProperties}>
+            <h2 className="text-[22px] font-medium tracking-[-0.03em]">{catName(g.key, g.label)}</h2>
+            <span className="text-[13px] text-[var(--ink-3)]">{g.items.length}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {g.items.map((s) => {
+              const p = exploreStartPrice(s, currency)
+              const i = Math.min(4 + n++, 24)
+              return (
+                <button key={s.name} type="button" onClick={() => show({ kind: 'service', name: s.name })}
+                  className="pn-card pn-card--lift pn-rise flex items-center gap-3 !p-4 text-left active:scale-[0.98]" style={{ '--i': i } as CSSProperties}>
+                  <Glyph name={s.name} size={46} color={s.accent} />
+                  <span className="min-w-0">
+                    <span className="block truncate text-[14.5px] font-medium">{s.name}</span>
+                    <span className="num block text-[12.5px] text-[var(--ink-3)]">{t('pn.dis.from', { price: formatMoney(p.amount, p.currency) })}</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+    </>
   )
 }
 

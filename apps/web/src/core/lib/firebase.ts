@@ -4,7 +4,7 @@ import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager
 
 // Public web config of the shared Firebase project (same project as the Android app).
 // Not a secret: access is enforced by Firestore security rules.
-const config = {
+export const firebaseConfig = {
   apiKey: 'AIzaSyCp5rlQN13rToIFxsWWy2J1hvjWFB8ykxA',
   authDomain: 'subsense-andorid-app.firebaseapp.com',
   projectId: 'subsense-andorid-app',
@@ -13,7 +13,7 @@ const config = {
   appId: '1:648156139284:web:4cbd9ef214d7abfa0e3c01',
 };
 
-export const app = getApps()[0] ?? initializeApp(config);
+export const app = getApps()[0] ?? initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = initializeFirestore(app, {
   ignoreUndefinedProperties: true,
