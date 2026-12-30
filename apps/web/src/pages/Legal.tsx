@@ -12,7 +12,7 @@ const PRIVACY: Record<'tr' | 'en', Doc> = {
       ['Hesapla kullanım', 'Giriş yaparsan e-posta adresin, adın ve abonelik kayıtların (servis adı, plan, fiyat, tarih, notlar) Google Firebase üzerinde, yalnız senin erişebileceğin şekilde saklanır. Amaç cihazlarını eşitlemektir.'],
       ['Üçüncü taraflar', 'Kimlik doğrulama ve veri saklama için Google Firebase; döviz kurları için open.er-api.com (kişisel veri gönderilmez). Analitik ya da reklam aracı yoktur.'],
       ['Haklarını kullanma', 'Verilerini istediğin an Ayarlar → Verilerin bölümünden dışa aktarabilir, Ayarlar → Hesap → Hesabı sil ile kalıcı olarak silebilirsin.'],
-      ['İletişim', 'kutluhangil@gmail.com'],
+      ['İletişim', 'destek@kutluhangil.dev'],
     ],
   },
   en: {
@@ -23,7 +23,7 @@ const PRIVACY: Record<'tr' | 'en', Doc> = {
       ['With an account', 'If you sign in, your email, name and subscription records (service, plan, price, dates, notes) are stored in Google Firebase, readable only by you, to keep your devices in sync.'],
       ['Third parties', 'Google Firebase for sign-in and storage; open.er-api.com for exchange rates (no personal data is sent). No analytics or ad tools.'],
       ['Your rights', 'Export your data any time under Settings → Your data, and delete it permanently under Settings → Account → Delete account.'],
-      ['Contact', 'kutluhangil@gmail.com'],
+      ['Contact', 'destek@kutluhangil.dev'],
     ],
   },
 }
@@ -34,7 +34,7 @@ const DELETION: Record<'tr' | 'en', Doc> = {
     blocks: [
       ['Uygulamadan', 'Ayarlar → Hesap → Hesabı sil. Şifreyle giriş yapıyorsan şifreni girip onaylarsın, Google ile giriş yapıyorsan Google tekrar sorar.'],
       ['Neler silinir', 'Hesabın, profilin ve eşitlenen tüm abonelik kayıtların hemen ve kalıcı olarak silinir. Geri alınamaz.'],
-      ['Uygulamaya erişemiyorsan', 'Kayıtlı e-posta adresinden kutluhangil@gmail.com adresine "Hesabımı sil" konulu bir e-posta gönder. 30 gün içinde silinir ve sana bildirilir.'],
+      ['Uygulamaya erişemiyorsan', 'Kayıtlı e-posta adresinden destek@kutluhangil.dev adresine "Hesabımı sil" konulu bir e-posta gönder. 30 gün içinde silinir ve sana bildirilir.'],
     ],
   },
   en: {
@@ -42,7 +42,7 @@ const DELETION: Record<'tr' | 'en', Doc> = {
     blocks: [
       ['In the app', 'Settings → Account → Delete account. Password accounts confirm with their password; Google accounts confirm with Google.'],
       ['What is deleted', 'Your account, profile and every synced subscription are deleted immediately and permanently. This cannot be undone.'],
-      ['Cannot reach the app?', 'Email kutluhangil@gmail.com from your account address with the subject "Delete my account". It is deleted within 30 days and you get a confirmation.'],
+      ['Cannot reach the app?', 'Email destek@kutluhangil.dev from your account address with the subject "Delete my account". It is deleted within 30 days and you get a confirmation.'],
     ],
   },
 }

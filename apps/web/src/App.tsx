@@ -70,7 +70,7 @@ export default function App() {
     const { priceSnapshot, recordPriceCheck } = useApp.getState()
     const { changes, snapshot } = detectPriceChanges(subs, priceSnapshot)
     recordPriceCheck(changes, snapshot)
-    void notifyPriceChanges(changes, settings, rates)
+    void notifyPriceChanges(changes, settings)
     void syncRenewalNotifications(subs, settings, rates)
   }, [inApp, subs.length, catalogVersion])
 

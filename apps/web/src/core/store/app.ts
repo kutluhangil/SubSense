@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { AppSettings, AuthUser, Subscription, Achievement, PriceChange } from '../types';
+import type { AppSettings, AuthUser, Subscription, Achievement, PriceChange, PriceRef } from '../types';
 import { buildSeed } from '../data/seed';
 import { baseAchievements } from '../data/catalog';
 import { addCycle, todayISO } from '../lib/format';
@@ -16,7 +16,7 @@ interface AppState {
   dismissedAlerts: boolean;
 
   // price watch
-  priceSnapshot: Record<string, number>; // subId → last-seen reference price (USD)
+  priceSnapshot: Record<string, PriceRef>; // subId → last-seen list price
   priceAlerts: PriceChange[]; // undismissed increases
 
   // subscription CRUD
@@ -44,7 +44,7 @@ interface AppState {
   importData: (data: { subscriptions: Subscription[]; settings?: Partial<AppSettings> }) => void;
 
   // price watch
-  recordPriceCheck: (changes: PriceChange[], snapshot: Record<string, number>) => void;
+  recordPriceCheck: (changes: PriceChange[], snapshot: Record<string, PriceRef>) => void;
   dismissPriceAlerts: () => void;
 }
 
@@ -154,7 +154,9 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'subsense.web.v1',
-      version: 1,
+      version: 2,
+      // v2: price snapshots carry a currency.
+      migrate: (stored) => ({ ...(stored as AppState), priceSnapshot: {}, priceAlerts: [] }),
       storage: createJSONStorage(() => appStorage),
       // Stored settings from an older build may lack newer keys; keep the defaults for those.
       merge: (stored, current) => {

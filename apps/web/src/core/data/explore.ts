@@ -79,7 +79,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Ted Sarandos, Greg Peters',
     globalUserCount: '283M+',
     netWorth: '$260 Billion',
-    startingAt: 17.99,
+    startingAt: 8.99,
     startingCurrency: 'USD',
     website: 'https://www.netflix.com/signup',
     description: [
@@ -89,9 +89,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Standard with Ads', price: 7.99 },
-        { name: 'Standard', price: 17.99 },
-        { name: 'Premium (4K)', price: 24.99 },
+        { name: 'Standard with Ads', price: 8.99 },
+        { name: 'Standard', price: 19.99 },
+        { name: 'Premium (4K)', price: 26.99 },
       ] },
       TR: { tiers: [
         { name: 'Temel', nameLocalized: 'Temel', price: 259.99 },
@@ -120,7 +120,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '150M+',
     netWorth: '$200 Billion',
     parentCompany: 'Disney',
-    startingAt: 13.99,
+    startingAt: 12.49,
     startingCurrency: 'USD',
     website: 'https://www.disneyplus.com',
     description: [
@@ -130,8 +130,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Basic (with Ads)', price: 9.99 },
-        { name: 'Premium (No Ads)', price: 15.99 },
+        { name: 'Basic (with Ads)', price: 12.49 },
+        { name: 'Premium (No Ads)', price: 21.49 },
       ] },
       TR: { tiers: [
         { name: 'Standart (Reklamlı)', nameLocalized: 'Standart (Reklamlı)', price: 249.90 },
@@ -173,7 +173,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Amazon Prime (Bundle)', price: 14.99 },
       ] },
       TR: { tiers: [
-        { name: 'Prime Video', nameLocalized: 'Prime Video', price: 69.90 },
+        { name: 'Prime Video', nameLocalized: 'Prime Video', price: 99.9 },
       ] },
     },
     milestones: [
@@ -195,7 +195,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '97M+',
     netWorth: '$25 Billion (Warner Bros. Discovery)',
     parentCompany: 'Warner Bros. Discovery',
-    startingAt: 16.99,
+    startingAt: 10.99,
     startingCurrency: 'USD',
     website: 'https://www.max.com/plans',
     description: [
@@ -205,15 +205,14 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'With Ads', price: 9.99 },
-        { name: 'Ad-Free', price: 16.99 },
-        { name: 'Ultimate (4K)', price: 20.99 },
+        { name: 'Basic with Ads', price: 10.99 },
+        { name: 'Standard', price: 18.49 },
+        { name: 'Premium (4K)', price: 22.99 },
       ] },
       TR: { tiers: [
-        { name: 'Standart', nameLocalized: 'Standart', price: 229.90 },
-        { name: 'Standart (Yıllık)', nameLocalized: 'Standart (Yıllık)', price: 2299, cycle: 'Yearly' },
-        { name: 'Özel', nameLocalized: 'Özel', price: 299.90 },
-        { name: 'Özel (Yıllık)', nameLocalized: 'Özel (Yıllık)', price: 2999, cycle: 'Yearly' },
+        { name: 'Reklamlı Temel', nameLocalized: 'Reklamlı Temel', price: 199.9 },
+        { name: 'Standart', nameLocalized: 'Standart', price: 259.9 },
+        { name: 'Özel', nameLocalized: 'Özel', price: 349.9 },
       ] },
     },
     milestones: [
@@ -235,7 +234,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '48M+',
     netWorth: 'N/A (Disney Owned)',
     parentCompany: 'Disney',
-    startingAt: 7.99,
+    startingAt: 12.49,
     startingCurrency: 'USD',
     website: 'https://www.hulu.com/welcome',
     description: [
@@ -245,8 +244,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Hulu (with Ads)', price: 9.99 },
-        { name: 'Hulu (No Ads)', price: 18.99 },
+        { name: 'Hulu (with Ads)', price: 12.49 },
+        { name: 'Hulu (No Ads)', price: 21.49 },
       ] },
     },
     milestones: [
@@ -268,7 +267,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '25M+ (Est)',
     netWorth: '$3 Trillion (Apple)',
     parentCompany: 'Apple Inc.',
-    startingAt: 12.99,
+    startingAt: 14.99,
     startingCurrency: 'USD',
     website: 'https://tv.apple.com',
     description: [
@@ -278,8 +277,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Apple TV+', price: 12.99 },
-        { name: 'Apple TV+ (Annual)', price: 129.00, cycle: 'Yearly' },
+        { name: 'Apple TV+', price: 14.99 },
       ] },
       TR: { tiers: [
         { name: 'iCloud+ 50 GB ile', nameLocalized: 'iCloud+ 50 GB ile', price: 49.99 },
@@ -304,7 +302,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '31M+ Paid',
     netWorth: 'Comcast Owned',
     parentCompany: 'Comcast',
-    startingAt: 5.99,
+    startingAt: 8.99,
     startingCurrency: 'USD',
     website: 'https://www.peacocktv.com/plans',
     description: [
@@ -314,8 +312,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Premium (with Ads)', price: 7.99 },
-        { name: 'Premium Plus (No Ads)', price: 13.99 },
+        { name: 'Select', price: 8.99 },
+        { name: 'Premium (with Ads)', price: 12.99 },
+        { name: 'Premium Plus (No Ads)', price: 19.99 },
       ] },
     },
     milestones: [
@@ -337,7 +336,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '67M+',
     netWorth: '$8 Billion (Est. Valuation)',
     parentCompany: 'Paramount Global',
-    startingAt: 5.99,
+    startingAt: 8.99,
     startingCurrency: 'USD',
     website: 'https://www.paramountplus.com/plans/',
     description: [
@@ -347,8 +346,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Essential (with Ads)', price: 5.99 },
-        { name: 'Showtime Bundle (No Ads)', price: 11.99 },
+        { name: 'Essential (with Ads)', price: 8.99 },
+        { name: 'Premium (No Ads)', price: 13.99 },
       ] },
     },
     milestones: [
@@ -370,7 +369,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '15M+ Paid',
     netWorth: '$1.18 Billion (Acquisition)',
     parentCompany: 'Sony',
-    startingAt: 7.99,
+    startingAt: 9.99,
     startingCurrency: 'USD',
     website: 'https://www.crunchyroll.com/welcome',
     description: [
@@ -380,13 +379,13 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Fan', price: 7.99 },
-        { name: 'Mega Fan', price: 11.99 },
-        { name: 'Ultimate Fan', price: 15.99 },
+        { name: 'Fan', price: 9.99 },
+        { name: 'Mega Fan', price: 13.99 },
+        { name: 'Ultimate Fan', price: 17.99 },
       ] },
       TR: { tiers: [
-        { name: 'Fan', nameLocalized: 'Fan', price: 29.99 },
-        { name: 'Mega Fan', nameLocalized: 'Mega Fan', price: 39.99 },
+        { name: 'Fan', nameLocalized: 'Fan', price: 69.9 },
+        { name: 'Mega Fan', nameLocalized: 'Mega Fan', price: 89.9 },
       ] },
     },
     milestones: [
@@ -409,7 +408,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Daniel Ek',
     globalUserCount: '675M+ (Total)',
     netWorth: '$90 Billion',
-    startingAt: 11.99,
+    startingAt: 12.99,
     startingCurrency: 'USD',
     website: 'https://www.spotify.com/premium/',
     description: [
@@ -419,10 +418,10 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 11.99 },
-        { name: 'Duo', price: 16.99 },
-        { name: 'Family', price: 19.99 },
-        { name: 'Student', price: 5.99 },
+        { name: 'Individual', price: 12.99 },
+        { name: 'Duo', price: 18.99 },
+        { name: 'Family', price: 21.99 },
+        { name: 'Student', price: 6.99 },
       ] },
       TR: { tiers: [
         { name: 'Bireysel', nameLocalized: 'Bireysel', price: 115 },
@@ -452,7 +451,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '88M+',
     netWorth: '$3 Trillion (Apple)',
     parentCompany: 'Apple Inc.',
-    startingAt: 10.99,
+    startingAt: 11.99,
     startingCurrency: 'USD',
     website: 'https://music.apple.com',
     description: [
@@ -462,9 +461,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 10.99 },
-        { name: 'Family', price: 16.99 },
-        { name: 'Student', price: 5.99 },
+        { name: 'Individual', price: 11.99 },
+        { name: 'Family', price: 19.99 },
+        { name: 'Student', price: 6.99 },
       ] },
       TR: { tiers: [
         { name: 'Bireysel', nameLocalized: 'Bireysel', price: 89.99 },
@@ -491,7 +490,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '100M+',
     netWorth: '$2 Trillion (Alphabet)',
     parentCompany: 'Alphabet Inc.',
-    startingAt: 13.99,
+    startingAt: 15.99,
     startingCurrency: 'USD',
     website: 'https://www.youtube.com/premium',
     description: [
@@ -501,9 +500,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 13.99 },
-        { name: 'Family', price: 22.99 },
-        { name: 'Student', price: 7.99 },
+        { name: 'Individual', price: 15.99 },
+        { name: 'Family', price: 26.99 },
+        { name: 'Student', price: 8.99 },
       ] },
       TR: { tiers: [
         { name: 'Bireysel', nameLocalized: 'Bireysel', price: 119.99 },
@@ -530,7 +529,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '5M+',
     netWorth: '$300M (Block Acquisition)',
     parentCompany: 'Block, Inc.',
-    startingAt: 10.99,
+    startingAt: 11.99,
     startingCurrency: 'USD',
     website: 'https://tidal.com/pricing',
     description: [
@@ -540,9 +539,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 10.99 },
-        { name: 'Family', price: 16.99 },
-        { name: 'Student', price: 5.49 },
+        { name: 'Individual', price: 11.99 },
+        { name: 'Family', price: 19.99 },
+        { name: 'Student', price: 6.99 },
       ] },
     },
     milestones: [
@@ -564,7 +563,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: 'Millions (Undisclosed)',
     netWorth: '$1 Billion+ (Amazon Subsid.)',
     parentCompany: 'Amazon',
-    startingAt: 14.95,
+    startingAt: 7.95,
     startingCurrency: 'USD',
     website: 'https://www.audible.com/ep/membership',
     description: [
@@ -602,7 +601,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Shantanu Narayen',
     globalUserCount: '30M+',
     netWorth: '$220 Billion',
-    startingAt: 59.99,
+    startingAt: 9.99,
     startingCurrency: 'USD',
     website: 'https://www.adobe.com/creativecloud/plans.html',
     description: [
@@ -614,7 +613,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
       US: { tiers: [
         { name: 'Photography Plan', price: 9.99 },
         { name: 'Single App', price: 22.99 },
-        { name: 'All Apps', price: 59.99 },
+        { name: 'Creative Cloud Pro', price: 69.99 },
       ] },
       TR: { tiers: [
         { name: 'Fotoğrafçılık', nameLocalized: 'Fotoğrafçılık', price: 669 },
@@ -641,7 +640,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Melanie Perkins',
     globalUserCount: '135M+ (MAU)',
     netWorth: '$26 Billion',
-    startingAt: 14.99,
+    startingAt: 18,
     startingCurrency: 'USD',
     website: 'https://www.canva.com/pro/',
     description: [
@@ -651,12 +650,12 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Pro', price: 14.99 },
-        { name: 'Teams', price: 10.00 },
+        { name: 'Pro', price: 18 },
+        { name: 'Business', price: 25 },
       ] },
       TR: { tiers: [
-        { name: 'Pro', nameLocalized: 'Pro', price: 179.99 },
-        { name: 'Ekip', nameLocalized: 'Ekip', price: 119.99 },
+        { name: 'Pro', nameLocalized: 'Pro', price: 239.99 },
+        { name: 'Business', nameLocalized: 'Business', price: 339.99 },
       ] },
     },
     milestones: [
@@ -677,7 +676,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Dylan Field',
     globalUserCount: '4M+',
     netWorth: '$10 Billion+',
-    startingAt: 12.00,
+    startingAt: 16,
     startingCurrency: 'USD',
     website: 'https://www.figma.com/pricing/',
     description: [
@@ -687,8 +686,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Professional', price: 12.00 },
-        { name: 'Organization', price: 45.00 },
+        { name: 'Professional', price: 16 },
+        { name: 'Organization', price: 55 },
       ] },
     },
     milestones: [
@@ -712,7 +711,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '180M+ (MAU)',
     netWorth: '$80 Billion (OpenAI Valuation)',
     parentCompany: 'OpenAI',
-    startingAt: 20.00,
+    startingAt: 8,
     startingCurrency: 'USD',
     website: 'https://openai.com/chatgpt/pricing/',
     description: [
@@ -722,11 +721,14 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Plus', price: 20.00 },
-        { name: 'Pro', price: 200.00 },
+        { name: 'Go', price: 8 },
+        { name: 'Plus', price: 20 },
+        { name: 'Pro', price: 200 },
       ] },
       TR: { tiers: [
+        { name: 'Go', nameLocalized: 'Go', price: 249.99 },
         { name: 'Plus', nameLocalized: 'Plus', price: 999.99 },
+        { name: 'Pro', nameLocalized: 'Pro', price: 9999.99 },
       ] },
     },
     milestones: [
@@ -758,12 +760,13 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Pro', price: 20.00 },
-        { name: 'Max (5x usage)', price: 100.00 },
-        { name: 'Team', price: 30.00 },
+        { name: 'Pro', price: 20 },
+        { name: 'Max (5x usage)', price: 100 },
+        { name: 'Team', price: 25 },
       ] },
       TR: { tiers: [
         { name: 'Pro', nameLocalized: 'Pro', price: 999.99 },
+        { name: 'Max', nameLocalized: 'Max', price: 6999.99 },
       ] },
     },
     milestones: [
@@ -889,7 +892,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '3 Billion+',
     netWorth: '$2 Trillion (Alphabet)',
     parentCompany: 'Alphabet Inc.',
-    startingAt: 6.00,
+    startingAt: 7,
     startingCurrency: 'USD',
     website: 'https://workspace.google.com/pricing',
     description: [
@@ -899,9 +902,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Business Starter', price: 6.00 },
-        { name: 'Business Standard', price: 12.00 },
-        { name: 'Business Plus', price: 18.00 },
+        { name: 'Business Starter', price: 7 },
+        { name: 'Business Standard', price: 14 },
+        { name: 'Business Plus', price: 22 },
       ] },
       TR: { tiers: [
         { name: 'Business Starter', nameLocalized: 'Business Starter', price: 71.20 },
@@ -928,7 +931,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '35M+ DAU',
     netWorth: '$27 Billion (Acquisition)',
     parentCompany: 'Salesforce',
-    startingAt: 7.25,
+    startingAt: 8.75,
     startingCurrency: 'USD',
     website: 'https://slack.com/pricing',
     description: [
@@ -938,8 +941,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Pro', price: 7.25 },
-        { name: 'Business+', price: 12.50 },
+        { name: 'Pro', price: 8.75 },
+        { name: 'Business+', price: 18 },
       ] },
     },
     milestones: [
@@ -960,7 +963,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Ivan Zhao',
     globalUserCount: '30M+',
     netWorth: '$10 Billion',
-    startingAt: 8.00,
+    startingAt: 10,
     startingCurrency: 'USD',
     website: 'https://www.notion.so/pricing',
     description: [
@@ -970,8 +973,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Plus', price: 8.00 },
-        { name: 'Business', price: 15.00 },
+        { name: 'Plus', price: 10 },
+        { name: 'Business', price: 20 },
       ] },
     },
     milestones: [
@@ -992,7 +995,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Eric Yuan',
     globalUserCount: '300M+ DAU (Peak)',
     netWorth: '$20 Billion',
-    startingAt: 15.99,
+    startingAt: 16.99,
     startingCurrency: 'USD',
     website: 'https://zoom.us/pricing',
     description: [
@@ -1002,7 +1005,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Pro', price: 13.33 },
+        { name: 'Pro', price: 16.99 },
         { name: 'Business', price: 21.99 },
       ] },
     },
@@ -1059,7 +1062,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '34M+',
     netWorth: '$3 Trillion (Microsoft)',
     parentCompany: 'Microsoft',
-    startingAt: 16.99,
+    startingAt: 9.99,
     startingCurrency: 'USD',
     website: 'https://www.xbox.com/xbox-game-pass',
     description: [
@@ -1071,7 +1074,8 @@ export const EXPLORE_CATALOG: ExploreService[] = [
       US: { tiers: [
         { name: 'Essential', price: 9.99 },
         { name: 'Premium', price: 14.99 },
-        { name: 'Ultimate', price: 19.99 },
+        { name: 'PC Game Pass', price: 13.99 },
+        { name: 'Ultimate', price: 22.99 },
       ] },
       TR: { tiers: [
         { name: 'Essential', nameLocalized: 'Essential', price: 269 },
@@ -1099,7 +1103,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '47M+',
     netWorth: '$100 Billion (Sony)',
     parentCompany: 'Sony',
-    startingAt: 9.99,
+    startingAt: 10.99,
     startingCurrency: 'USD',
     website: 'https://www.playstation.com/ps-plus/',
     description: [
@@ -1109,9 +1113,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Essential', price: 9.99 },
-        { name: 'Extra', price: 14.99 },
-        { name: 'Premium', price: 17.99 },
+        { name: 'Essential', price: 10.99 },
+        { name: 'Extra', price: 16.99 },
+        { name: 'Premium', price: 19.99 },
       ] },
       TR: { tiers: [
         { name: 'Essential', nameLocalized: 'Essential', price: 400 },
@@ -1138,7 +1142,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: '38M+',
     netWorth: '$80 Billion (Nintendo)',
     parentCompany: 'Nintendo',
-    startingAt: 3.99,
+    startingAt: 1.67,
     startingCurrency: 'USD',
     website: 'https://www.nintendo.com/switch/online',
     description: [
@@ -1148,7 +1152,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 3.99 },
+        { name: 'Individual', price: 19.99, cycle: 'Yearly' },
         { name: 'Family', price: 34.99, cycle: 'Yearly' },
         { name: 'Expansion Pack', price: 49.99, cycle: 'Yearly' },
       ] },
@@ -1212,7 +1216,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Jason Citron',
     globalUserCount: '196M MAU',
     netWorth: '$15 Billion',
-    startingAt: 9.99,
+    startingAt: 2.99,
     startingCurrency: 'USD',
     website: 'https://discord.com/nitro',
     description: [
@@ -1248,7 +1252,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Luis von Ahn',
     globalUserCount: '83M MAU',
     netWorth: '$9 Billion',
-    startingAt: 6.99,
+    startingAt: 12.99,
     startingCurrency: 'USD',
     website: 'https://www.duolingo.com/plus',
     description: [
@@ -1258,13 +1262,12 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Super', price: 6.99 },
-        { name: 'Max', price: 13.99 },
-        { name: 'Family', price: 9.99 },
+        { name: 'Super', price: 12.99 },
+        { name: 'Family', price: 119.99, cycle: 'Yearly' },
       ] },
       TR: { tiers: [
-        { name: 'Super', nameLocalized: 'Super', price: 209.99 },
-        { name: 'Aile', nameLocalized: 'Aile', price: 299.99 },
+        { name: 'Super', nameLocalized: 'Super', price: 169.9 },
+        { name: 'Aile (Yıllık)', nameLocalized: 'Aile (Yıllık)', price: 1679.99, cycle: 'Yearly' },
       ] },
     },
     milestones: [
@@ -1285,7 +1288,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'David Rogier',
     globalUserCount: '2M+ (Est)',
     netWorth: '$2.75 Billion',
-    startingAt: 15.00,
+    startingAt: 10,
     startingCurrency: 'USD',
     website: 'https://www.masterclass.com/subscribe',
     description: [
@@ -1295,9 +1298,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 15.00 },
-        { name: 'Duo', price: 20.00 },
-        { name: 'Family', price: 23.00 },
+        { name: 'Individual', price: 120, cycle: 'Yearly' },
+        { name: 'Duo', price: 180, cycle: 'Yearly' },
+        { name: 'Family', price: 240, cycle: 'Yearly' },
       ] },
     },
     milestones: [
@@ -1335,7 +1338,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Annual', price: 139.00, cycle: 'Yearly' },
       ] },
       TR: { tiers: [
-        { name: 'Aylık', nameLocalized: 'Aylık', price: 69.90 },
+        { name: 'Aylık', nameLocalized: 'Aylık', price: 99.9 },
       ] },
     },
     milestones: [
@@ -1389,7 +1392,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     founders: 'Doğan Holding',
     ceo: 'Aydın Doğan Yalçındağ',
     globalUserCount: '1.5M+ (Türkiye)',
-    startingAt: 229.90,
+    startingAt: 199.9,
     startingCurrency: 'TRY',
     website: 'https://www.blutv.com/uyelik',
     description: [
@@ -1398,10 +1401,9 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       TR: { tiers: [
-        { name: 'Standart', nameLocalized: 'Standart', price: 229.90 },
-        { name: 'Standart (Yıllık)', nameLocalized: 'Standart (Yıllık)', price: 2299, cycle: 'Yearly' },
-        { name: 'Özel', nameLocalized: 'Özel', price: 299.90 },
-        { name: 'Özel (Yıllık)', nameLocalized: 'Özel (Yıllık)', price: 2999, cycle: 'Yearly' },
+        { name: 'Reklamlı Temel', nameLocalized: 'Reklamlı Temel', price: 199.9 },
+        { name: 'Standart', nameLocalized: 'Standart', price: 259.9 },
+        { name: 'Özel', nameLocalized: 'Özel', price: 349.9 },
       ] },
     },
     milestones: [

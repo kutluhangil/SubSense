@@ -1,5 +1,5 @@
 import type { AppSettings, Subscription, PriceChange } from '../types';
-import { daysUntil, longDate, convert, formatMoney, parseDate } from './format';
+import { daysUntil, longDate, formatMoney, parseDate } from './format';
 import { subCyclePrice } from './pricing';
 import { tStatic, type Lang } from './i18n';
 import { LocalNotifications } from '@capacitor/local-notifications';
@@ -96,7 +96,7 @@ export async function syncRenewalNotifications(subs: Subscription[], settings: A
   localStorage.setItem(SENT_KEY, JSON.stringify(sent));
 }
 
-export async function notifyPriceChanges(changes: PriceChange[], settings: AppSettings, rates: Record<string, number>): Promise<void> {
+export async function notifyPriceChanges(changes: PriceChange[], settings: AppSettings): Promise<void> {
   if (isNative) {
     if (!settings.notificationsEnabled || !changes.length || !(await nativePermitted().catch(() => false))) return;
     const lang: Lang = settings.language === 'tr' ? 'tr' : 'en';
@@ -104,7 +104,7 @@ export async function notifyPriceChanges(changes: PriceChange[], settings: AppSe
       notifications: changes.map((c) => ({
         id: notifId('price:' + c.id),
         title: tStatic(lang, 'notif.priceTitle'),
-        body: tStatic(lang, 'notif.priceBody', { name: c.name, price: formatMoney(convert(c.toUsd, 'USD', settings.baseCurrency, rates), settings.baseCurrency) }),
+        body: tStatic(lang, 'notif.priceBody', { name: c.name, price: formatMoney(c.to, c.currency) }),
         schedule: { at: new Date(Date.now() + 1500) },
       })),
     }).catch(() => {});
@@ -113,14 +113,14 @@ export async function notifyPriceChanges(changes: PriceChange[], settings: AppSe
   if (!settings.notificationsEnabled || !changes.length || (!isDesktop && !(await permitted()))) return;
   const lang: Lang = settings.language === 'tr' ? 'tr' : 'en';
   if (isDesktop) {
-    for (const c of changes) await desktopNotify(tStatic(lang, 'notif.priceTitle'), tStatic(lang, 'notif.priceBody', { name: c.name, price: formatMoney(convert(c.toUsd, 'USD', settings.baseCurrency, rates), settings.baseCurrency) }));
+    for (const c of changes) await desktopNotify(tStatic(lang, 'notif.priceTitle'), tStatic(lang, 'notif.priceBody', { name: c.name, price: formatMoney(c.to, c.currency) }));
     return;
   }
   for (const c of changes) {
     new Notification(tStatic(lang, 'notif.priceTitle'), {
       body: tStatic(lang, 'notif.priceBody', {
         name: c.name,
-        price: formatMoney(convert(c.toUsd, 'USD', settings.baseCurrency, rates), settings.baseCurrency),
+        price: formatMoney(c.to, c.currency),
       }),
       tag: `price:${c.id}`,
     });

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { detectPriceChanges, referenceUsd } from './priceWatch';
+import { detectPriceChanges, referencePrice } from './priceWatch';
 import type { Subscription } from '../types';
 
 function sub(p: Partial<Subscription>): Subscription {
@@ -12,29 +12,39 @@ function sub(p: Partial<Subscription>): Subscription {
 
 describe('detectPriceChanges', () => {
   const s = sub({});
-  const ref = referenceUsd(s);
+  const ref = referencePrice(s)!;
 
   it('resolves a catalog reference (USD) for a known service', () => {
-    expect(ref).not.toBeNull();
-    expect(typeof ref).toBe('number');
+    expect(ref.currency).toBe('USD');
+    expect(ref.amount).toBeGreaterThan(0);
   });
 
   it('seeds silently on first sight — no prior snapshot, no alert', () => {
     const r = detectPriceChanges([s], {});
     expect(r.changes).toHaveLength(0);
-    expect(r.snapshot[s.id]).toBeCloseTo(ref!);
+    expect(r.snapshot[s.id]).toEqual(ref);
   });
 
   it('reports an increase when the reference rose above the snapshot', () => {
-    const r = detectPriceChanges([s], { [s.id]: ref! - 5 });
+    const r = detectPriceChanges([s], { [s.id]: { ...ref, amount: ref.amount - 5 } });
     expect(r.changes).toHaveLength(1);
-    expect(r.changes[0].fromUsd).toBeCloseTo(ref! - 5);
-    expect(r.changes[0].toUsd).toBeCloseTo(ref!);
+    expect(r.changes[0].from).toBeCloseTo(ref.amount - 5);
+    expect(r.changes[0].to).toBeCloseTo(ref.amount);
+  });
+
+  it('watches the local list price when the market has one', () => {
+    expect(referencePrice(sub({ currency: 'TRY' }))?.currency).toBe('TRY');
+  });
+
+  it('does not mistake an edited plan or currency for a price rise', () => {
+    const prev = { [s.id]: { ...ref, amount: 1 } };
+    expect(detectPriceChanges([sub({ plan: 'Standard' })], prev).changes).toHaveLength(0);
+    expect(detectPriceChanges([sub({ currency: 'TRY' })], prev).changes).toHaveLength(0);
   });
 
   it('ignores an unchanged or lower reference (increases only)', () => {
-    expect(detectPriceChanges([s], { [s.id]: ref! }).changes).toHaveLength(0);
-    expect(detectPriceChanges([s], { [s.id]: ref! + 5 }).changes).toHaveLength(0);
+    expect(detectPriceChanges([s], { [s.id]: ref }).changes).toHaveLength(0);
+    expect(detectPriceChanges([s], { [s.id]: { ...ref, amount: ref.amount + 5 } }).changes).toHaveLength(0);
   });
 
   it('skips inactive subs and custom services with no catalog plan', () => {

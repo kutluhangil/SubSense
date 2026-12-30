@@ -5,7 +5,7 @@ import { useCloud, resendVerification } from '../core/lib/cloud'
 import { useMoney } from '../core/lib/useMoney'
 import { budgetAlerts, categoryOverlap, categoryTotals, computeTotals, monthlyProjection, trialsEndingSoon, upcoming } from '../core/lib/derive'
 import { categoryColor } from '../core/lib/categories'
-import { convert, formatMoney, monthlyAmount } from '../core/lib/format'
+import { formatMoney, monthlyAmount } from '../core/lib/format'
 import type { Subscription } from '../core/types'
 import { useI } from '../ui/strings'
 import { Glyph, GroupTitle, Rings, go, monthCharges, useFlash, useOverlay } from '../ui/kit'
@@ -138,7 +138,7 @@ export function Overview() {
   const overlap = categoryOverlap(subs, base, rates)
   if (overlap?.category) alerts.push({ key: 'o', tone: 'var(--ink)', text: t('ov.overlap', { count: overlap.count, cat: tCat(overlap.category), amount: fmt(overlap.savings) }) })
   for (const s of trialsEndingSoon(subs)) alerts.push({ key: 't' + s.id, tone: 'var(--amber)', text: t('ov.trialEnds', { name: s.name, when: relWhen(s.trialEndDate!, lang), amount: fmt(s.price, s.currency) }) })
-  for (const p of priceAlerts) alerts.push({ key: 'p' + p.id, tone: 'var(--red)', text: t('ov.priceUp', { name: p.name, price: formatMoney(convert(p.toUsd, 'USD', base, rates), base) }) })
+  for (const p of priceAlerts) alerts.push({ key: 'p' + p.id, tone: 'var(--red)', text: t('ov.priceUp', { name: p.name, price: formatMoney(p.to, p.currency) }) })
 
   const head = (
     <PanelHead eyebrow={label}

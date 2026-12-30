@@ -75,12 +75,20 @@ export interface AuthUser {
   email: string;
 }
 
-/** A detected increase in a service's catalog reference price (USD, FX-independent). */
+/** Last-seen catalog list price of a subscription's plan, in the currency that market is billed in. */
+export interface PriceRef {
+  plan: string;
+  currency: string;
+  amount: number;
+}
+
+/** A detected increase in a service's catalog list price. */
 export interface PriceChange {
   id: string; // subscription id
   name: string;
-  fromUsd: number;
-  toUsd: number;
+  currency: string;
+  from: number;
+  to: number;
 }
 
 export interface CatalogService {

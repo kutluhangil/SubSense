@@ -1,18 +1,17 @@
-// External links surfaced in Settings/Profile. Hosted on GitHub Pages from the repo's
-// /docs folder (enable: GitHub repo → Settings → Pages → Source: main, /docs).
 /** The public site (home server, Cloudflare Tunnel) and the links every surface shares. */
 export const SITE = {
   home: 'https://subsense.kutluhangil.dev',
   prices: 'https://subsense.kutluhangil.dev/fiyatlar',
   repo: 'https://github.com/kutluhangil/SubSense',
   play: 'https://play.google.com/store/apps/details?id=com.subsense.apps',
-  contact: 'mailto:kutluhangil@gmail.com',
+  contact: 'mailto:destek@kutluhangil.dev',
 };
 
+/** Legal and help pages, served by GitHub Pages from the SubSense-AndroidApp repo's /docs folder. */
 export const LINKS = {
-  privacy: 'https://kutluhangil.github.io/SubSenseMobileApp/privacy.html',
-  help: 'https://kutluhangil.github.io/SubSenseMobileApp/help.html',
-  community: 'https://kutluhangil.github.io/SubSenseMobileApp/',
+  privacy: 'https://kutluhangil.github.io/SubSense-AndroidApp/privacy.html',
+  help: 'https://kutluhangil.github.io/SubSense-AndroidApp/help.html',
+  community: SITE.home,
 };
 
 /** Open a URL in the system browser (Safari View Controller on iOS via WKWebView). */
@@ -25,7 +24,7 @@ export function openExternal(url: string): void {
 }
 
 /** Share the app via the native share sheet, with a clipboard fallback. */
-export async function shareApp(text: string, url = 'https://kutluhangil.github.io/SubSenseMobileApp/'): Promise<void> {
+export async function shareApp(text: string, url = SITE.home): Promise<void> {
   if (typeof navigator === 'undefined') return;
   const nav = navigator;
   try {
