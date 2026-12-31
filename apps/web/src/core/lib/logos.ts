@@ -111,6 +111,7 @@ const ALIASES: Record<string, string> = {
   'twitch turbo': 'twitch',
   'duolingo super': 'duolingo',
   'trendyol elite': 'trendyol',
+  'trendyol plus': 'trendyol',
   'hepsiburada premium': 'hepsiburada',
 };
 

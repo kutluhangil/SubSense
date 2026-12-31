@@ -563,7 +563,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     globalUserCount: 'Millions (Undisclosed)',
     netWorth: '$1 Billion+ (Amazon Subsid.)',
     parentCompany: 'Amazon',
-    startingAt: 7.95,
+    startingAt: 8.99,
     startingCurrency: 'USD',
     website: 'https://www.audible.com/ep/membership',
     description: [
@@ -573,12 +573,12 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Plus (1 Credit/mo)', price: 7.95 },
-        { name: 'Premium (2 Credits/mo)', price: 14.95 },
+        { name: 'Standard', price: 8.99 },
+        { name: 'Premium Plus', price: 14.95 },
       ] },
       TR: { tiers: [
-        { name: 'Plus (Aylık 1 Kredi)', nameLocalized: 'Plus (Aylık 1 Kredi)', price: 54.90 },
-        { name: 'Premium (Aylık 2 Kredi)', nameLocalized: 'Premium (Aylık 2 Kredi)', price: 89.90 },
+        { name: 'Standard', nameLocalized: 'Standard', price: 219 },
+        { name: 'Premium Plus', nameLocalized: 'Premium Plus', price: 329 },
       ] },
     },
     milestones: [
@@ -601,7 +601,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ceo: 'Shantanu Narayen',
     globalUserCount: '30M+',
     netWorth: '$220 Billion',
-    startingAt: 9.99,
+    startingAt: 19.99,
     startingCurrency: 'USD',
     website: 'https://www.adobe.com/creativecloud/plans.html',
     description: [
@@ -611,7 +611,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Photography Plan', price: 9.99 },
+        { name: 'Photography Plan', price: 19.99 },
         { name: 'Single App', price: 22.99 },
         { name: 'Creative Cloud Pro', price: 69.99 },
       ] },
@@ -723,11 +723,13 @@ export const EXPLORE_CATALOG: ExploreService[] = [
       US: { tiers: [
         { name: 'Go', price: 8 },
         { name: 'Plus', price: 20 },
+        { name: 'Pro 100', price: 100 },
         { name: 'Pro', price: 200 },
       ] },
       TR: { tiers: [
         { name: 'Go', nameLocalized: 'Go', price: 249.99 },
         { name: 'Plus', nameLocalized: 'Plus', price: 999.99 },
+        { name: 'Pro 100', nameLocalized: 'Pro 100', price: 5299.99 },
         { name: 'Pro', nameLocalized: 'Pro', price: 9999.99 },
       ] },
     },
@@ -761,12 +763,14 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     regions: {
       US: { tiers: [
         { name: 'Pro', price: 20 },
-        { name: 'Max (5x usage)', price: 100 },
+        { name: 'Max', price: 100 },
+        { name: 'Ultra', price: 200 },
         { name: 'Team', price: 25 },
       ] },
       TR: { tiers: [
         { name: 'Pro', nameLocalized: 'Pro', price: 999.99 },
         { name: 'Max', nameLocalized: 'Max', price: 6999.99 },
+        { name: 'Ultra', nameLocalized: 'Ultra', price: 12999.99 },
       ] },
     },
     milestones: [
@@ -798,8 +802,10 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
     regions: {
       US: { tiers: [
-        { name: 'Individual', price: 10.00 },
-        { name: 'Business', price: 19.00 },
+        { name: 'Pro', price: 10 },
+        { name: 'Pro+', price: 39 },
+        { name: 'Max', price: 100 },
+        { name: 'Business', price: 19 },
       ] },
     },
     milestones: [
@@ -1038,7 +1044,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     regions: {
       US: { tiers: [
         { name: 'Plus', price: 11.99 },
-        { name: 'Professional', price: 24.99 },
+        { name: 'Professional', price: 19.99 },
       ] },
     },
     milestones: [
@@ -1156,10 +1162,6 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Family', price: 34.99, cycle: 'Yearly' },
         { name: 'Expansion Pack', price: 49.99, cycle: 'Yearly' },
       ] },
-      TR: { tiers: [
-        { name: 'Bireysel', nameLocalized: 'Bireysel', price: 109.99 },
-        { name: 'Aile (Yıllık)', nameLocalized: 'Aile (Yıllık)', price: 999, cycle: 'Yearly' },
-      ] },
     },
     milestones: [
       '2018: Service launched',
@@ -1191,9 +1193,6 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     regions: {
       US: { tiers: [
         { name: 'Turbo', price: 11.99 },
-      ] },
-      TR: { tiers: [
-        { name: 'Turbo', nameLocalized: 'Turbo', price: 164.99 },
       ] },
     },
     milestones: [
@@ -1229,10 +1228,6 @@ export const EXPLORE_CATALOG: ExploreService[] = [
         { name: 'Nitro Basic', price: 2.99 },
         { name: 'Nitro', price: 9.99 },
       ] },
-      TR: { tiers: [
-        { name: 'Nitro Temel', nameLocalized: 'Nitro Temel', price: 44.99 },
-        { name: 'Nitro', nameLocalized: 'Nitro', price: 149.99 },
-      ] },
     },
     milestones: [
       '2015: Discord launch',
@@ -1267,7 +1262,7 @@ export const EXPLORE_CATALOG: ExploreService[] = [
       ] },
       TR: { tiers: [
         { name: 'Super', nameLocalized: 'Super', price: 169.9 },
-        { name: 'Aile (Yıllık)', nameLocalized: 'Aile (Yıllık)', price: 1679.99, cycle: 'Yearly' },
+        { name: 'Aile (Yıllık)', nameLocalized: 'Aile (Yıllık)', price: 1439.99, cycle: 'Yearly' },
       ] },
     },
     milestones: [
@@ -1446,31 +1441,29 @@ export const EXPLORE_CATALOG: ExploreService[] = [
     ],
   },
   {
-    name: 'Trendyol Elite',
+    name: 'Trendyol Plus',
     category: 'Turkish',
     accent: '#FF6600',
     headquarters: 'İstanbul, Türkiye',
-    foundedYear: '2021 (Elite)',
+    foundedYear: '2010',
     founders: 'Demet Mutlu (Trendyol)',
     ceo: 'Çağlayan Çetin (Trendyol)',
     globalUserCount: '30M+ (Trendyol)',
-    startingAt: 49.90,
+    startingAt: 75,
     startingCurrency: 'TRY',
-    website: 'https://elite.trendyol.com',
+    website: 'https://www.trendyol.com',
     description: [
-      "Trendyol Elite, Türkiye'nin en büyük e-ticaret platformu Trendyol'un premium üyelik programıdır. Üyeler için ücretsiz hızlı teslimat, özel kampanyalar, Trendyol GO içeren bir abonelik servisidir.",
-      "2010 yılında Demet Mutlu tarafından kurulan Trendyol, Alibaba'nın stratejik ortaklığıyla büyüdü ve Türkiye'nin tek decacorn (10+ milyar $ değerli) şirketi oldu. Elite üyelik, sadık müşterilere ek avantajlar sunar.",
+      "Trendyol Plus, Türkiye'nin en büyük e-ticaret platformu Trendyol'un aylık ücretli üyelik programıdır. Üyelere kargo avantajı ve özel kampanyalar sunar.",
+      "2010 yılında Demet Mutlu tarafından kurulan Trendyol, Alibaba'nın stratejik ortaklığıyla büyüdü ve Türkiye'nin tek decacorn (10+ milyar $ değerli) şirketi oldu. Plus üyelik, sık alışveriş yapanlara ek avantajlar sunar.",
     ],
     regions: {
       TR: { tiers: [
-        { name: 'Aylık', nameLocalized: 'Aylık', price: 49.90 },
-        { name: 'Yıllık', nameLocalized: 'Yıllık', price: 399, cycle: 'Yearly' },
+        { name: 'Aylık', nameLocalized: 'Aylık', price: 75 },
       ] },
     },
     milestones: [
       '2010: Trendyol kuruluşu',
       '2018: Alibaba yatırımı',
-      '2021: Trendyol Elite lansmanı',
       '2022: Trendyol GO entegrasyonu',
       '2024: 30 milyon aktif kullanıcı',
     ],

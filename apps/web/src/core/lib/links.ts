@@ -7,10 +7,10 @@ export const SITE = {
   contact: 'mailto:destek@kutluhangil.dev',
 };
 
-/** Legal and help pages, served by GitHub Pages from the SubSense-AndroidApp repo's /docs folder. */
+/** Legal and help pages, served by GitHub Pages from the SubSense-MobileApplication repo's /docs folder. */
 export const LINKS = {
-  privacy: 'https://kutluhangil.github.io/SubSense-AndroidApp/privacy.html',
-  help: 'https://kutluhangil.github.io/SubSense-AndroidApp/help.html',
+  privacy: 'https://kutluhangil.github.io/SubSense-MobileApplication/privacy.html',
+  help: 'https://kutluhangil.github.io/SubSense-MobileApplication/help.html',
   community: SITE.home,
 };
 

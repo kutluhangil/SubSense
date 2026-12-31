@@ -1,6 +1,6 @@
 # SubSense: yapılacaklar
 
-> Son güncelleme: 2 Aralık 2026 · Canlı: https://subsense.kutluhangil.dev (ev sunucusu, Cloudflare Tunnel)
+> Son güncelleme: 31 Aralık 2026 · Canlı: https://subsense.kutluhangil.dev (ev sunucusu, Cloudflare Tunnel)
 >
 > Kodla yapılabilen her şey bitti. Bu dosyadaki adımlar senin hesaplarınla (GitHub, Apple, Firebase, Google Play) yapılması gerekenler. Sırayla git; her adımın sonunda ne görmen gerektiği yazıyor.
 
@@ -26,9 +26,9 @@ Perde dilindeki yeni herkese açık yüz (ana sayfa, giriş, gizlilik, `/fiyatla
 
 ## 2. Fiyatlara göz at
 
-Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki üç tablo ne durumda olduğumuzu gösteriyor (son kontrol 3 Aralık 2026).
+Fiyat sayfaları herkese açık, yanlış rakam güven kaybettirir. Aşağıdaki üç tablo ne durumda olduğumuzu gösteriyor (son kontrol 31 Aralık 2026; dolar, euro, sterlin, rupi ve real fiyatları da bu kontrolde güncellendi).
 
-Fiyatlar artık canlı: site her yayında `https://subsense.kutluhangil.dev/price-catalog.json` dosyasını üretiyor, web ve Android uygulaması bunu 12 saatte bir okuyor. Bir fiyatı düzeltip siteyi yayınlamak yeter, mağazaya yeni sürüm gerekmez.
+Fiyatlar artık canlı: site her yayında `https://subsense.kutluhangil.dev/price-catalog.json` dosyasını üretiyor, web, Android ve iPhone uygulaması bunu 12 saatte bir okuyor. Bir fiyatı düzeltip siteyi yayınlamak yeter, mağazaya yeni sürüm gerekmez.
 
 ### Kaynaktan doğrulananlar (bir şey yapmana gerek yok)
 
@@ -36,7 +36,7 @@ Fiyatlar artık canlı: site her yayında `https://subsense.kutluhangil.dev/pric
 |---|---|---|
 | Spotify | Bireysel ₺115, Duo ₺159, Aile ₺199, Öğrenci ₺60 | spotify.com |
 | Apple Music | Bireysel ₺89,99, Aile ₺149,99, Öğrenci ₺49,99 | apple.com |
-| Amazon Prime / Prime Video | ₺69,90 | amazon.com.tr |
+| Amazon Prime / Prime Video | ₺99,90 | amazon.com.tr |
 | Netflix | Temel ₺259,99, Standart ₺389,99, Premium ₺499,99 | birden çok haber (3 Eki 2026 zammı) |
 | YouTube Premium | Bireysel ₺119,99, Aile ₺239,99, Öğrenci ₺79,99 | youtube.com |
 | Disney+ | Reklamlı ₺249,90 (yıllık ₺2.499), Reklamsız ₺449,90 (yıllık ₺4.499) | disneyplus.com |
@@ -44,25 +44,34 @@ Fiyatlar artık canlı: site her yayında `https://subsense.kutluhangil.dev/pric
 | Microsoft 365 | Bireysel ₺329,99, Aile ₺409,99 | microsoft.com |
 | Google Workspace | Starter ₺71,20, Standard ₺142,40, Plus ₺223,70 (kişi başı) | workspace.google.com |
 | Adobe Creative Cloud | Fotoğrafçılık ₺669, Tek uygulama ₺769, Standard ₺1.799, Pro ₺2.299 | adobe.com |
-| HBO Max (ve BluTV) | Standart ₺229,90 (yıllık ₺2.299), Özel ₺299,90 (yıllık ₺2.999) | hbomax.com/tr/tr |
+| HBO Max (ve BluTV) | Reklamlı Temel ₺199,90, Standart ₺259,90 (yıllık ₺2.599,99), Özel ₺349,90 (yıllık ₺3.549,99) | hbomax.com/tr/tr |
 | Xbox Game Pass | Essential ₺269, Premium ₺409, PC Game Pass ₺419, Ultimate ₺529 | xbox.com/tr-TR |
 | Exxen | Reklamlı ₺275, Reklamsız ₺388; ikinci paket ₺486 / ₺599 | exxen.com mesafeli satış sözleşmesi |
 | Apple TV | ₺49,99 (iCloud+ 50 GB içinde; ayrı satılmıyor) | apple.com/tr/icloud |
+| Crunchyroll | Fan ₺69,90, Mega Fan ₺89,90 | crunchyroll.com |
+| Canva | Pro ₺239,99, Business ₺339,99 | App Store |
+| Deezer | Premium ₺59,99, Duo ₺79,99, Aile ₺99,99 | deezer.com |
+| SoundCloud | Go ₺17,99, Go+ ₺38,99 | App Store |
+| Audible | Standard ₺219, Premium Plus ₺329 | App Store |
+| ChatGPT | Go ₺249,99, Plus ₺999,99, Pro 100 ₺5.299,99, Pro ₺9.999,99 | App Store |
+| Claude | Pro ₺999,99, Max ₺6.999,99, Ultra ₺12.999,99 | App Store |
+| Zoom | Pro ₺779 | zoom.com |
 
 ### Haber kaynağına dayananlar (yayından önce bir kez kendin kontrol et)
 
 | Servis | Yazdığım fiyat | Neden emin değilim | Nereden bakarsın |
 |---|---|---|---|
-| ChatGPT Plus | ₺999,99 | App Store fiyatı (22 Kas 2026); web'de dolar + KDV | ChatGPT uygulaması → Yükselt |
-| Claude Pro | ₺999,99 | App Store fiyatı (20 Eki 2026); web'de dolar + KDV | Claude uygulaması → Yükselt |
+| Trendyol Plus (eski adı Trendyol Elite) | ₺75 | İki haber sitesi; trendyol.com otomatik okumaya kapalı, yıllık plan bulunamadı | Trendyol uygulaması → Hesabım |
 | Hepsiburada Premium | ₺69,90 (yıllık ₺538) | Haber zam tarihinin yılını net yazmıyor; HBO Max 16 Aralık'tan sonra pakette yok | hepsiburada.com/premium |
-| Tabii | Premium ₺99 | Tek haber (Hürriyet); resmî site yalnız dolar fiyatı gösterdi | tabii.com |
 
 Rakam yanlışsa Claude Code'a "Netflix Standart fiyatı ₺X olmuş, düzelt" demen yeterli.
 
-### Doğrulanamayanlar (eski değer duruyor)
+### Doğrulanamayanlar
 
-Discord (bulunan ₺104,99 fiyatı 2024'ten), Canva (yalnız yıllık ₺1.920 doğrulandı), Crunchyroll, Audible, Nintendo, Twitch, Duolingo, Trendyol Elite.
+- **Duolingo:** App Store'da ₺169,99 ve ₺329,99 var, hangisinin aylık Super olduğu yazmıyor; eski ₺169,90 duruyor.
+- **Exxen:** haberler çelişiyor; Exxen'in kendi sözleşmesindeki fiyatlar (3 Aralık) duruyor.
+- **MasterClass:** TL fiyatı görülemedi, eski değer duruyor.
+- **Discord Nitro, Twitch Turbo, Nintendo Switch Online:** Türkiye için resmî TL fiyatı bulunamadı; yanıltmasın diye TL satırları kaldırıldı, dolar fiyatı gösteriliyor.
 
 Bunların çoğu fiyatı yalnız uygulama içinde ya da giriş yaptıktan sonra gösteriyor. Kullandığın bir servisin fiyatını biliyorsan söyle, işleyeyim.
 
@@ -72,13 +81,13 @@ Bunların çoğu fiyatı yalnız uygulama içinde ya da giriş yaptıktan sonra 
 
 Google Play'e yüklenecek paket için iki dosya gerekiyor; ikisi de gizli olduğu için repoda yok.
 
-1. `google-services.json` hazır: İndirilenler'deki dosyayı `apps/android/app/` ve `SubSense-AndroidApp/android/app/` klasörlerine koydum (git dışı).
+1. `google-services.json` hazır: İndirilenler'deki dosyayı `apps/android/app/` ve `SubSense-MobileApplication/android/app/` klasörlerine koydum (git dışı).
 2. Telefonda Google ile girişin çalışması için imza parmak izleri Firebase'de olmalı. Terminal'de (anahtar dosyasının yolunu ve adını kendi dosyanla değiştir):
    `keytool -list -v -keystore apps/android/<anahtar>.jks -alias <takma-ad> | grep -E 'SHA1|SHA256'`
    Çıkan iki satırı [Firebase Console → Proje ayarları → Android uygulaması](https://console.firebase.google.com/project/subsense-andorid-app/settings/general) → **Parmak izi ekle** ile ekle. Play'den dağıtıyorsan Play Console → Kurulum → Uygulama bütünlüğü sayfasındaki **uygulama imzalama anahtarı** SHA-1 ve SHA-256'yı da ekle.
-3. Play'e ilk yüklemede kullandığın `keystore.properties` dosyasını ve `.jks` anahtar dosyasını `apps/android/` klasörüne kopyala. Bu dosyalar diskteki projelerde yok (eski `SubSense-AndroidApp` klasörüne baktım), sakladığın yerden almalısın. **Yeni anahtar üretme:** Play'deki uygulama eski anahtarla imzalı, farklı anahtarla güncelleme yüklenmez.
-4. Terminal'de: `cd /Volumes/ProjectClaude/SubSense/apps/web && npm run android:aab`
-5. Çıkan dosya: `apps/android/app/build/outputs/bundle/release/app-release.aab`. Bunu [Play Console](https://play.google.com/console) → SubSense → Üretim → Yeni sürüm oluştur ekranına yükle.
+3. Eski yükleme anahtarı bulunamadı; 31 Aralık 2026'da yenisi üretildi (`Downloads/Mobile Applications/SubSense/Anahtarlar/`, git dışı). Play Console'da yükleme anahtarı sıfırlaması onaylanmadan yeni sürüm yüklenmez. Mağazaya giden uygulama artık `SubSense-MobileApplication` reposundan derlenir.
+4. Mac'te: `cd /Volumes/ProjectClaude/SubSense-MobileApplication && npm run android:aab`
+5. Çıkan dosya: aynı repoda `android/app/build/outputs/bundle/release/app-release.aab`. Bunu [Play Console](https://play.google.com/console) → SubSense → Üretim → Yeni sürüm oluştur ekranına yükle.
 
 **Bittiğini nasıl anlarsın:** Play Console paketi kabul eder ve sürüm kodu öncekinden büyük görünür. Yükledikten sonra telefonda yeni ikonun kenarlarının kırpılmadığına bir kez bak.
 

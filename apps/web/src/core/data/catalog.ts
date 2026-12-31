@@ -17,7 +17,7 @@ export const CATALOG: CatalogService[] = [
   { name: 'Apple Music', category: 'Music', defaultPlan: 'Individual', fromPrice: 11.99, brandColor: '#FA243C', tagline: '100 million songs.' },
   { name: 'Tidal', category: 'Music', defaultPlan: 'Individual', fromPrice: 11.99, brandColor: '#00FFFF', tagline: 'Hi-Fi lossless audio.' },
   { name: 'Deezer', category: 'Music', defaultPlan: 'Premium', fromPrice: 11.99, brandColor: '#A238FF', tagline: 'Music streaming.' },
-  { name: 'SoundCloud', category: 'Music', defaultPlan: 'Go+', fromPrice: 12.99, brandColor: '#FF5500', tagline: 'Discover new tracks.' },
+  { name: 'SoundCloud', category: 'Music', defaultPlan: 'Go+', fromPrice: 11.99, brandColor: '#FF5500', tagline: 'Discover new tracks.' },
 
   // Tools / AI
   { name: 'ChatGPT Plus', category: 'Tools', defaultPlan: 'Plus', fromPrice: 20, brandColor: '#10A37F', popular: true, tagline: 'Advanced AI assistant.' },
